@@ -1,0 +1,1450 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildMaster Engineering & Construction</title>
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+    <style>
+        :root {
+            --primary-blue: #1a3c5e;
+            --primary-blue-light: #1e4d7b;
+            --accent-orange: #f07c3c;
+            --accent-orange-hover: #e0682a;
+            --accent-orange-light: #fff3ec;
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f5;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #adb5bd;
+            --gray-500: #6c757d;
+            --gray-600: #495057;
+            --gray-700: #343a40;
+            --gray-800: #212529;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 10px 32px rgba(0,0,0,0.15);
+            --shadow-xl: 0 20px 48px rgba(0,0,0,0.18);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+            --transition-fast: 0.2s cubic-bezier(0.4,0,0.2,1);
+            --max-width: 1200px;
+            --header-height: 72px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); font-size: 16px; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--gray-700); line-height: 1.7; background-color: var(--white);
+            overflow-x: hidden; -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; transition: var(--transition-fast); }
+        ul { list-style: none; }
+
+        .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 90px 0; }
+        .section-title {
+            font-size: 2.4rem; font-weight: 700; color: var(--primary-blue);
+            text-align: center; margin-bottom: 12px; position: relative;
+        }
+        .section-subtitle {
+            font-size: 1.05rem; color: var(--gray-500); text-align: center;
+            margin-bottom: 56px; max-width: 600px; margin-left: auto; margin-right: auto;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 4px;
+            background: var(--accent-orange); margin: 14px auto 0; border-radius: 2px;
+        }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px;
+            font-size: 1rem; font-weight: 600; border-radius: 50px; cursor: pointer;
+            transition: var(--transition); border: 2px solid transparent;
+        }
+        .btn-primary {
+            background: var(--accent-orange); color: var(--white);
+            border-color: var(--accent-orange); box-shadow: 0 4px 14px rgba(240,124,60,0.35);
+        }
+        .btn-primary:hover {
+            background: var(--accent-orange-hover); border-color: var(--accent-orange-hover);
+            transform: translateY(-2px); box-shadow: 0 8px 24px rgba(240,124,60,0.45);
+        }
+        .btn-outline { background: transparent; color: var(--white); border-color: var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--primary-blue); transform: translateY(-2px); }
+
+        .header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            height: var(--header-height); background: rgba(26,60,94,0.92);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            transition: var(--transition); border-bottom: 1px solid transparent;
+        }
+        .header.scrolled {
+            background: rgba(26,60,94,0.98); box-shadow: var(--shadow-lg);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .header__inner {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 24px;
+        }
+        .header__logo {
+            display: flex; align-items: center; gap: 10px; font-size: 1.35rem;
+            font-weight: 700; color: var(--white); letter-spacing: -0.3px; flex-shrink: 0;
+        }
+        .header__logo i { font-size: 1.7rem; color: var(--accent-orange); }
+        .header__logo span { color: var(--accent- range); }
+
+        .lang-switcher { margin-right: 10px; }
+        .lang-switcher select {
+            padding: 8px 12px; border-radius: 50px; background: rgba(255,255,255,0.15);
+            color: var(--white); border: 1px solid rgba(255,255,255,0.3);
+            font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 500;
+            cursor: pointer; outline: none; transition: var(--transition-fast);
+            -webkit-appearance: none; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center;
+            padding-right: 28px;
+        }
+        .lang-switcher select:hover { background-color: rgba(255,255,255,0.25); }
+        .lang-switcher select option { color: var(--gray-800); background: var(--white); }
+
+        .header__nav { display: flex; align-items: center; gap: 6px; }
+        .header__nav a {
+            padding: 8px 16px; border-radius: 50px; font-weight: 500;
+            font-size: 0.93rem; color: rgba(255,255,255,0.85); transition: var(--transition-fast);
+            white-space: nowrap;
+        }
+        .header__nav a:hover,
+        .header__nav a.active { color: var(--white); background: rgba(255,255,255,0.12); }
+        .header__nav a.btn-nav-cta {
+            background: var(--accent-orange); color: var(--white); font-weight: 600;
+            padding: 10px 20px; margin-left: 4px;
+        }
+        .header__nav a.btn-nav-cta:hover { background: var(--accent-orange-hover); box-shadow: 0 4px 14px rgba(240,124,60,0.4); }
+
+        .header__hamburger {
+            display: none; background: none; border: none; cursor: pointer;
+            padding: 8px; flex-direction: column; gap: 5px; z-index: 1001;
+        }
+        .header__hamburger span { display: block; width: 26px; height: 2.5px; background: var(--white); border-radius: 2px; transition: var(--transition-fast); }
+        .header__hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .header__hamburger.active span:nth-child(2) { opacity: 0; }
+        .header__hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+        html[dir="rtl"] .header__nav a.btn-nav-cta { margin-left: 0; margin-right: 4px; }
+        html[dir="rtl"] .header__logo { flex-direction: row-reverse; }
+        html[dir="rtl"] .header__nav { gap: 6px; }
+        html[dir="rtl"] .lang-switcher select { background-position: left 12px center; padding-left: 28px; padding-right: 12px; }
+        html[dir="rtl"] .btn i { margin-left: 0; margin-right: 8px; }
+        html[dir="rtl"] .hero__buttons .btn i { margin-left: 0; margin-right: 8px; }
+        html[dir="rtl"] .footer__social a { margin-left: 0; }
+        html[dir="rtl"] .contact__info-card i { margin-right: 0; margin-left: 12px; }
+
+        .hero {
+            position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(26,60,94,0.82) 0%, rgba(0,0,0,0.55) 100%),
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&q=80') center/cover no-repeat;
+            background-attachment: fixed; text-align: center; color: var(--white); padding: 100px 24px 60px;
+        }
+        @media (max-width: 768px) { .hero { background-attachment: scroll; } }
+        .hero__content { max-width: 760px; animation: fadeInUp 1s ease-out; }
+        .hero__badge {
+            display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; font-weight: 500;
+            letter-spacing: 0.5px; margin-bottom: 22px; backdrop-filter: blur(6px);
+        }
+        .hero__badge i { color: var(--accent-orange); margin-right: 6px; }
+        .hero__title { font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 18px; letter-spacing: -0.5px; }
+        .hero__title span { color: var(--accent-orange); }
+        .hero__desc { font-size: 1.15rem; font-weight: 300; opacity: 0.9; margin-bottom: 36px; max-width: 540px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        .hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(36px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .services { background: var(--gray- 0); }
+        .services__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+        .service-card {
+            background: var(--white); border-radius: var(--radius-lg); padding: 36px 28px 30px;
+            box-shadow: var(--shadow-sm); transition: var(--transition); text-align: center;
+            border: 1px solid var(--gray-200); position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--accent-orange); transform: scaleX(0); transform-origin: left;
+            transition: transform var(--transition);
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: transparent; }
+        .service-card__icon {
+            width: 68px; height: 68px; border-radius: 50%; background: var(--accent-orange-light);
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+            font-size: 1.8rem; color: var(--accent-orange); transition: var(--transition);
+        }
+        .service-card:hover .service-card__icon { background: var(--accent-orange); color: var(--white); transform: scale(1.08); }
+        .service-card__title { font-size: 1.2rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 10px; }
+        .service-card__desc { font-size: 0.93rem; color: var(--gray-500); line-height: 1.6; }
+
+        .projects__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+        .project-card {
+            border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);
+            background: var(--white); transition: var(--transition); border: 1px solid var(--gray-200);
+        }
+        .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+        .project-card__image { height: 240px; overflow: hidden; position: relative; }
+        .project-card__image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .project-card:hover .project-card__image img { transform: scale(1.06); }
+        .project-card__badge { position: absolute; top: 16px; right: 16px; background: var(--accent-orange); color: var(--white); padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; z-index: 2; }
+        .project-card__body { padding: 22px 20px 24px; }
+        .project-card__title { font-size: 1.2rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 6px; }
+        .project-card__meta { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 10px; }
+        .project-card__meta i { color: var(--accent-orange); margin-right: 4px; }
+        .project-card__desc { font-size: 0.93rem; color: var(--gray-600); line-height: 1.6; }
+
+        .about { background: var(--white); }
+        .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .about__image { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-xl); position: relative; }
+        .about__image img { width: 100%; height: 420px; object-fit: cover; border-radius: var(--radius-xl); }
+        .about__image::after { content: ''; position: absolute; bottom: -14px; right: -14px; width: 100%; height: 100%; border: 3px solid var(--accent-orange); border-radius: var(--radius-xl); z-index: -1; }
+        .about__content h3 { font-size: 2rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 16px; }
+        .about__content .highlight { color: var(--accent- range); }
+        .about__content p { color: var(--gray-600); margin-bottom: 18px; font-size: 0.98rem; line-height: 1.75; }
+        .about__stats { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
+        .about__stat { text-align: center; }
+        .about__stat-number { font-size: 2.2rem; font-weight: 800; color: var(--accent-orange); line-height: 1; }
+        .about__stat-label { font-size: 0.85rem; color: var(--gray-500); margin-top: 4px; }
+
+        .faq-section { background: var(--gray- 0); }
+        .faq__list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        .faq__item { background: var(--white); border-radius: var(--radius-md); border: 1px solid var(--gray-200); overflow: hidden; transition: var(--transition-fast); }
+        .faq__item.active { border-color: var(--accent-orange); box-shadow: var(--shadow-md); }
+        .faq__question {
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
+            padding: 18px 22px; font-size: 1rem; font-weight: 600; color: var(--primary-blue);
+            background: none; border: none; cursor: pointer; font-family: 'Poppins', sans-serif;
+            text-align: left; gap: 12px; transition: var(--transition-fast);
+        }
+        .faq__question:hover { color: var(--accent-orange); }
+        .faq__question i { font-size: 1rem; color: var(--accent-orange); transition: transform var(--transition-fast); flex-shrink: 0; }
+        .faq__item.active .faq__question i { transform: rotate(180deg); }
+        .faq__answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; padding: 0 22px; }
+        .faq__item.active .faq__answer { max-height: 200px; padding: 0 22px 18px; }
+        .faq__answer p { color: var(--gray-600); font-size: 0.93rem; line-height: 1.7; }
+
+        .testimonials-section { background: var(--gray-50); }
+        .comment-form {
+            background: var(--white); padding: 24px; border-radius: var(--radius-lg);
+            margin-bottom: 32px; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+        }
+        .comment-list { display: flex; flex-direction: column; gap: 16px; }
+        .comment-item {
+            background: var(--white); padding: 16px 20px; border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm); border-left: 4px solid var(--accent-orange);
+        }
+        .comment-item strong { color: var(--primary-blue); }
+        .comment-item small { color: var(--gray-400); font-size: 0.8rem; }
+
+        .contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+        .contact__form { background: var(--white); padding: 36px 30px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--gray-200); }
+        .contact__form h3 { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 22px; }
+        .form-group { margin-bottom: 18px; position: relative; }
+        .form-group label { display: block; font-weight: 500; font-size: 0.9rem; color: var(--gray-700); margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 13px 16px; border: 2px solid var(--gray-200); border-radius: var(--radius-sm);
+            font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: var(--gray-700); transition: var(--transition-fast);
+            background: var(--gray-50); resize: vertical;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-orange); box-shadow: 0 0 0 4px rgba(240,124,60,0.1); background: var(--white); }
+        .form-group input.error, .form-group textarea.error { border-color: #dc3545; box-shadow: 0 0 0 4px rgba(220,53,69,0.08); }
+        .form-group input.success, .form-group textarea.success { border-color: #28a745; box-shadow: 0 0 0 4px rgba(40,167,69,0.08); }
+        .form-error-msg { font-size: 0.8rem; color: #dc3545; margin-top: 4px; display: none; }
+        .form-error-msg.visible { display: block; animation: fadeInUp 0.25s ease-out; }
+        .form-success-msg { display: none; background: #d4edda; border: 1px solid #c3e6cb; color: #155724; padding: 16px 20px; border-radius: var(--radius-sm); font-weight: 500; margin-top: 16px; text-align: center; }
+        .form-success-msg.visible { display: block; animation: fadeInUp 0.4s ease-out; }
+        .contact__info { display: flex; flex-direction: column; gap: 22px; }
+        .contact__info-card { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); transition: var(--transition); }
+        .contact__info-card:hover { box-shadow: var(--shadow-md); border-color: transparent; }
+        .contact__info-card i { font-size: 1.4rem; color: var(--accent-orange); width: 44px; height: 44px; border-radius: 50%; background: var(--accent-orange-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .contact__info-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 2px; }
+        .contact__info-card p { font-size: 0.9rem; color: var(--gray-500); }
+        .contact__map { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--gray-200); margin-top: 10px; }
+        .contact__map iframe { width: 100%; height: 260px; border: none; display: block; }
+
+        .footer { background: var(--primary-blue); color: rgba(255,255,255,0.8); padding: 44px 0 20px; }
+        .footer__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-bottom: 32px; }
+        .footer__col h4 { color: var(--white); font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; position: relative; padding-bottom: 10px; }
+        .footer__col h4::after { content: ''; position: absolute; bottom: 0; left: 0; width: 32px; height: 3px; background: var(--accent-orange); border-radius: 2px; }
+        .footer__col p, .footer__col a { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 2; display: block; transition: var(--transition-fast); }
+        .footer__col a:hover { color: var(--accent-orange); padding-left: 4px; }
+        .footer__social { display: flex; gap: 12px; margin-top: 8px; }
+        .footer__social a { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: var(--transition); }
+        .footer__social a:hover { background: var(--accent-orange); color: var(--white); padding-left: 0; transform: translateY(-3px); }
+        .footer__bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.85rem; color: rgba(255,255,255,0.55); }
+        .footer__designer { margin-top: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.45); letter-spacing: 0.3px; }
+        .footer__establish { margin-top: 6px; font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+        .secure-badge { display: flex; align-items: center; gap: 8px; color: #28a745; font-weight: 500; font-size: 0.9rem; margin-top: 12px; justify-content: center; }
+
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 30px; z-index: 999; width: 48px; height: 48px;
+            border-radius: 50%; background: var(--accent-orange); color: var(--white); border: none;
+            cursor: pointer; font-size: 1.2rem; box-shadow: var(--shadow-lg);
+            opacity: 0; visibility: hidden; transform: translateY(20px); transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { background: var(--accent-orange-hover); transform: translateY(-4px); }
+
+        .chat-widget { position: fixed; bottom: 30px; right: 30px; z-index: 1002; font-family: 'Poppins', sans-serif; }
+        .chat-widget__toggle {
+            width: 56px; height: 56px; border-radius: 50%; background: var(--accent-orange); color: var(--white);
+            border: none; cursor: pointer; font-size: 1.5rem; box-shadow: var(--shadow-xl); transition: var(--transition);
+            display: flex; align-items: center; justify-content: center; position: relative; z-index: 1003;
+        }
+        .chat-widget__toggle:hover { background: var(--accent-orange-hover); transform: scale(1.06); }
+        .chat-widget__toggle .fa-times { display: none; }
+        .chat-widget.open .chat-widget__toggle .fa-comment-dots { display: none; }
+        .chat-widget.open .chat-widget__toggle .fa-times { display: inline-block; }
+        .chat-widget__body {
+            position: absolute; bottom: 70px; right: 0; width: 340px; max-height: 460px; background: var(--white);
+            border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); overflow: hidden; display: flex; flex-direction: column;
+            opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.95); transition: var(--transition); pointer-events: none;
+        }
+        .chat-widget.open .chat-widget__body { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: all; }
+        .chat-widget__header { background: var(--primary-blue); color: var(--white); padding: 16px 18px; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }
+        .chat-widget__header i { color: #4cff8d; font-size: 0.7rem; }
+        .chat-widget__messages { flex: 1; padding: 16px; overflow-y: auto; max-height: 240px; display: flex; flex-direction: column; gap: 10px; background: var(--gray-50); }
+        .chat-msg { padding: 10px 14px; border-radius: 16px; font-size: 0.85rem; line-height: 1.5; max-width: 82%; animation: fadeInUp 0.3s ease-out; }
+        .chat-msg--bot { background: var(--white); color: var(--gray-700); align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: var(--shadow-sm); }
+        .chat-msg--user { background: var(--accent-orange); color: var(--white); align-self: flex-end; border-bottom-right-radius: 4px; }
+        .chat-widget__quick-replies { padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--gray-200); background: var(--white); }
+        .chat-quick-btn { padding: 8px 14px; border-radius: 50px; font-size: 0.78rem; font-weight: 500; cursor: pointer; background: var(--gray-100); border: 1px solid var(--gray-300); color: var(--gray-700); transition: var(--transition-fast); font-family: 'Poppins', sans-serif; white-space: nowrap; }
+        .chat-quick-btn:hover { background: var(--accent-orange-light); border-color: var(--accent-orange); color: var(--accent-orange); }
+        .chat-widget__input-row { display: flex; border-top: 1px solid var(--gray-200); padding: 8px; gap: 6px; background: var(--white); }
+        .chat-widget__input-row input { flex: 1; padding: 10px 14px; border: 2px solid var(--gray-200); border-radius: 50px; font-family: 'Poppins', sans-serif; font-size: 0.85rem; outline: none; transition: var(--transition-fast); }
+        .chat-widget__input-row input:focus { border-color: var(--accent-orange); }
+        .chat-widget__input-row button { padding: 10px 16px; border-radius: 50px; background: var(--accent-orange); color: var(--white); border: none; cursor: pointer; font-weight: 600; font-size: 0.85rem; font-family: 'Poppins', sans-serif; transition: var(--transition-fast); }
+        .chat-widget__input-row button:hover { background: var(--accent-orange-hover); }
+
+        .stats-widget {
+            position: fixed; bottom: 100px; left: 24px; z-index: 998;
+            background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl);
+            padding: 16px 20px; display: flex; align-items: center; gap: 24px;
+            border: 1px solid var(--gray-200); transition: var(--transition);
+            background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .stats-widget__item { display: flex; align-items: center; gap: 10px; }
+        .stats-widget__icon {
+            width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            background: var(--accent-orange-light); color: var(--accent-orange); font-size: 1.1rem;
+        }
+        .stats-widget__info { line-height: 1.3; }
+        .stats-widget__number { font-size: 1.3rem; font-weight: 700; color: var(--primary-blue); }
+        .stats-widget__label { font-size: 0.75rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        @media (max-width: 768px) {
+            .stats-widget { bottom: 80px; left: 12px; padding: 12px 14px; gap: 12px; }
+            .stats-widget__number { font-size: 1rem; }
+            .stats-widget__icon { width: 36px; height: 36px; font-size: 1rem; }
+        }
+
+        @media (max-width: 1024px) {
+            .about__grid { grid-template-columns: 1fr; gap: 36px; }
+            .about__image::after { display: none; }
+            .about__image img { height: 320px; }
+            .contact__grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            :root { --header-height: 60px; }
+            html { font-size: 15px; }
+            .section-padding { padding: 60px 0; }
+            .section-title { font-size: 1.9rem; }
+            .hero__title { font-size: 2.2rem; }
+            .hero__desc { font-size: 1rem; }
+            .header__nav {
+                position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+                background: var(--primary-blue); flex-direction: column; padding: 90px 28px 30px;
+                gap: 0; transition: right var(--transition); box-shadow: var(--shadow-xl);
+            }
+            .header__nav.open { right: 0; }
+            .header__nav a { padding: 14px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); border-radius: 0; width: 100%; }
+            .header__nav a.btn-nav-cta { margin-left: 0; margin-top: 12px; text-align: center; border-radius: 50px; }
+            .header__hamburger { display: flex; }
+            .projects__grid { grid-template-columns: 1fr; }
+            .services__grid { grid-template-columns: 1fr 1fr; }
+            .about__stats { gap: 20px; }
+            .about__stat-number { font-size: 1.7rem; }
+            .chat-widget__body { width: 300px; right: -10px; }
+            .back-to-top { bottom: 90px; right: 16px; width: 40px; height: 40px; font-size: 1rem; }
+            .chat-widget { bottom: 20px; right: 16px; }
+            .chat-widget__toggle { width: 46px; height: 46px; font-size: 1.3rem; }
+        }
+        @media (max-width: 480px) {
+            .services__grid { grid-template-columns: 1fr; }
+            .hero__buttons { flex-direction: column; align-items: center; }
+            .hero__title { font-size: 1.8rem; }
+            .chat-widget__body { width: calc(100vw - 40px); right: -8px; max-height: 400px; }
+            .contact__form { padding: 24px 16px; }
+            .footer__grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header__inner">
+            <a href="#hero" class="header__logo">
+                <i class="fa-solid fa-building-columns"></i>
+                <span data-i18n="company.name">BuildMaster</span>
+            </a>
+            <div class="lang-switcher">
+                <select id="langSwitcher" aria-label="Select language">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="ru">Русский</option>
+                    <option value="zh">中文</option>
+                </select>
+            </div>
+            <nav class="header__nav" id="headerNav">
+                <a href="#hero" data-i18n="nav.home">Home</a>
+                <a href="#services" data-i18n="nav.services">Services</a>
+                <a href="#projects" data-i18n="nav.projects">Projects</a>
+                <a href="#about" data-i18n="nav.about">About</a>
+                <a href="#faq" data-i18n="nav.faq">FAQ</a>
+                <a href="#testimonials" data-i18n="nav.testimonials">Reviews</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
+                <a href="#contact" class="btn-nav-cta" data-i18n="nav.consultation">Free Consultation</a>
+            </nav>
+            <button class="header__hamburger" id="hamburgerBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero__content">
+            <div class="hero__badge">
+                <i class="fa-solid fa-star"></i> <span data-i18n="hero.badge">Trusted Since 2005</span>
+            </div>
+            <h1 class="hero__title">
+                <span data-i18n="hero.title1">Building the</span> <span data-i18n="hero.title2">Future</span>,<br>
+                <span data-i18n="hero.title3">One Structure at a Time</span>
+            </h1>
+            <p class="hero__desc" data-i18n="hero.desc">
+                BuildMaster Engineering delivers world-class construction, infrastructure, and project management solutions across residential, commercial, and industrial sectors.
+            </p>
+            <div class="hero__buttons">
+                <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Request Free Consultation <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#projects" class="btn btn-outline" data-i18n="hero.cta2">View Our Projects <i class="fa-solid fa-eye"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section-padding" id="services">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="services.heading">Our Engineering Services</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="services.subtitle">Comprehensive solutions tailored to every phase of your construction project.</p>
+            <div class="services__grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="service-card__icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3 class="service-card__title" data-i18n="services.card1.title">Project Planning & Design</h3>
+                    <p class="service-card__desc" data-i18n="services.card1.desc">Detailed architectural blueprints, 3D modeling, feasibility studies, and structural analysis to ensure a rock‑solid foundation before the first shovel hits the ground.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="250">
+                    <div class="service-card__icon"><i class="fa-solid fa-road-bridge"></i></div>
+                    <h3 class="service-card__title" data-i18n="services.card2.title">Civil Works & Infrastructure</h3>
+                    <p class="service-card__desc" data-i18n="services.card2.desc">Earthworks, road construction, drainage systems, bridges, and utility networks built with precision machinery and experienced crews.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="350">
+                    <div class="service-card__icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="service-card__title" data-i18n="services.card3.title">MEP Engineering</h3>
+                    <p class="service-card__desc" data-i18n="services.card3.desc">Mechanical, electrical, and plumbing systems designed for efficiency, safety, and sustainability — from HVAC to fire protection and smart building controls.</p>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="450">
+                    <div class="service-card__icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <h3 class="service-card__title" data-i18n="services.card4.title">Project Management</h3>
+                    <p class="service-card__desc" data-i18n="services.card4.desc">End‑to‑end oversight covering budgets, timelines, procurement, quality assurance, and on‑site safety so your project stays on track.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects section-padding" id="projects">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="projects.heading">Featured Projects</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="projects.subtitle">A showcase of our recent work across different sectors.</p>
+            <div class="projects__grid">
+                <div class="project-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="project-card__image">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=80" alt="Al-Noor Tower Complex" loading="lazy">
+                        <span class="project-card__badge" data-i18n="projects.card1.badge">Completed 2024</span>
+                    </div>
+                    <div class="project-card__body">
+                        <h3 class="project-card__title" data-i18n="projects.card1.title">Al‑Noor Tower Complex</h3>
+                        <p class="project-card__meta">
+                            <i class="fa-solid fa-location-dot"></i> <span data-i18n="projects.card1.location">Dubai, UAE</span> &nbsp;|&nbsp;
+                            <i class="fa-solid fa-ruler-combined"></i> <span data-i18n="projects.card1.area">48,000 m²</span>
+                        </p>
+                        <p class="project-card__desc" data-i18n="projects.card1.desc">A 34‑storey mixed‑use tower featuring luxury apartments, office space, and a rooftop sky garden. Completed on schedule with full MEP integration.</p>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="250">
+                    <div class="project-card__image">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=700&q=80" alt="Green Valley Infrastructure" loading="lazy">
+                        <span class="project-card__badge" data-i18n="projects.card2.badge">Completed 2023</span>
+                    </div>
+                    <div class="project-card__body">
+                        <h3 class="project-card__title" data-i18n="projects.card2.title">Green Valley Infrastructure</h3>
+                        <p class="project-card__meta">
+                            <i class="fa-solid fa-location-dot"></i> <span data-i18n="projects.card2.location">Riyadh, KSA</span> &nbsp;|&nbsp;
+                            <i class="fa-solid fa-ruler-combined"></i> <span data-i18n="projects.card2.area">22 km highway</span>
+                        </p>
+                        <p class="project-card__desc" data-i18n="projects.card2.desc">A major highway corridor with three interchanges, stormwater drainage, and street lighting — improving regional connectivity for over 500,000 residents.</p>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="350">
+                    <div class="project-card__image">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80" alt="Riviera Bridge" loading="lazy">
+                        <span class="project-card__badge" data-i18n="projects.card3.badge">Completed 2024</span>
+                    </div>
+                    <div class="project-card__body">
+                        <h3 class="project-card__title" data-i18n="projects.card3.title">Riviera Bridge Project</h3>
+                        <p class="project-card__meta">
+                            <i class="fa-solid fa-location-dot"></i> <span data-i18n="projects.card3.location">Alexandria, Egypt</span> &nbsp;|&nbsp;
+                            <i class="fa-solid fa-ruler-combined"></i> <span data-i18n="projects.card3.area">680 m span</span>
+                        </p>
+                        <p class="project-card__desc" data-i18n="projects.card3.desc">A cable‑stayed bridge designed for both vehicular and pedestrian traffic, featuring seismic dampers and a 120‑year design life.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section-padding" id="about">
+        <div class="container">
+            <div class="about__grid">
+                <div class="about__image" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=700&q=80" alt="BuildMaster team" loading="lazy">
+                </div>
+                <div class="about__content" data-aos="fade-left">
+                    <h3><span data-i18n="about.heading1">Engineering</span> <span class="highlight" data-i18n="about.heading2">Excellence</span> <span data-i18n="about.heading3">Since 2005</span></h3>
+                    <p data-i18n="about.para1">BuildMaster Engineering & Construction was founded with a single mission: to deliver infrastructure that stands the test of time. Over nearly two decades, we have grown from a small civil‑works contractor into a multidisciplinary firm with offices in four countries.</p>
+                    <p data-i18n="about.para2">Our team of 200+ engineers, architects, and project managers brings together expertise in structural design, MEP systems, and large‑scale project logistics. We believe in transparent communication, rigorous safety protocols, and environmentally responsible construction.</p>
+                    <div class="about__stats">
+                        <div class="about__stat"><div class="about__stat-number">180+</div><div class="about__stat-label" data-i18n="about.stat1">Projects Delivered</div></div>
+                        <div class="about__stat"><div class="about__stat-number">19</div><div class="about__stat-label" data-i18n="about.stat2">Years Experience</div></div>
+                        <div class="about__stat"><div class="about__stat-number">4</div><div class="about__stat-label" data-i18n="about.stat3">Countries</div></div>
+                        <div class="about__stat"><div class="about__stat-number">200+</div><div class="about__stat-label" data-i18n="about.stat4">Team Members</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section section-padding" id="faq">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="faq.heading">Frequently Asked Questions</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="faq.subtitle">Quick answers to common questions about our services and processes.</p>
+            <div class="faq__list" data-aos="fade-up" data-aos-delay="150">
+                <div class="faq__item">
+                    <button class="faq__question" aria-expanded="false">
+                        <span data-i18n="faq.q1">What services does BuildMaster offer?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq__answer"><p data-i18n="faq.a1">We offer a full spectrum of engineering and construction services including project planning & design, civil works & infrastructure, MEP engineering (mechanical, electrical, plumbing), and complete project management. We handle everything from initial feasibility studies to final handover.</p></div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question" aria-expanded="false">
+                        <span data-i18n="faq.q2">How long does a typical construction project take?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq__answer"><p data-i18n="faq.a2">Timelines vary based on scope and complexity. A small residential building may take 8–12 months, while large commercial or infrastructure projects can span 18–36 months. During our initial consultation, we provide a detailed schedule with clear milestones.</p></div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question" aria-expanded="false">
+                        <span data-i18n="faq.q3">Do you provide safety guarantees on site?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq__answer"><p data-i18n="faq.a3">Absolutely. Safety is our top priority. We maintain a rigorous safety management system compliant with ISO 45001 standards. Every site has a dedicated safety officer, daily toolbox talks, and zero‑tolerance policies for unsafe behaviour.</p></div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question" aria-expanded="false">
+                        <span data-i18n="faq.q4">Can I get a free consultation before committing?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq__answer"><p data-i18n="faq.a4">Yes! We offer a no‑obligation free consultation where our engineers assess your requirements, answer your questions, and provide a preliminary budget estimate. Simply fill out the contact form or call us to schedule yours.</p></div>
+                </div>
+                <div class="faq__item">
+                    <button class="faq__question" aria-expanded="false">
+                        <span data-i18n="faq.q5">What areas do you serve?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq__answer"><p data-i18n="faq.a5">We operate across the Middle East and North Africa, with active projects in the UAE, Saudi Arabia, Egypt, and Jordan. We are also available for select international projects through our partnership network.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section section-padding" id="testimonials">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="testimonials.heading">Customer Testimonials</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-i18n="testimonials.subtitle">Leave your feedback or read what others say about us.</p>
+            <div class="comment-form" data-aos="fade-up">
+                <h4 style="margin-bottom:16px;" data-i18n="testimonials.form.title">Leave a Comment</h4>
+                <div class="form-group">
+                    <input type="text" id="commentName" data-i18n-placeholder="testimonials.form.namePlaceholder" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <textarea id="commentText" rows="3" data-i18n-placeholder="testimonials.form.msgPlaceholder" placeholder="Write your comment..."></textarea>
+                </div>
+                <button class="btn btn-primary" id="submitCommentBtn" data-i18n="testimonials.form.submit">Submit Comment</button>
+            </div>
+            <div class="comment-list" id="commentList"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section-padding" id="contact">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="contact.heading">Get In Touch</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="contact.subtitle">Ready to start your project? Fill out the form and our team will respond within 24 hours.</p>
+            <div class="contact__grid">
+                <div class="contact__form" data-aos="fade-right" data-aos-delay="150">
+                    <h3 data-i18n="contact.form.title">Send Us a Message</h3>
+                    <form id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="fullName" data-i18n="contact.form.nameLabel">Full Name *</label>
+                            <input type="text" id="fullName" name="name" data-i18n-placeholder="contact.form.namePlaceholder" placeholder="e.g. Ahmed Al-Rashid" required>
+                            <span class="form-error-msg" id="fullNameError" data-i18n="contact.form.nameError">Please enter your full name (at least 3 characters).</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="contact.form.emailLabel">Email Address *</label>
+                            <input type="email" id="email" name="email" data-i18n-placeholder="contact.form.emailPlaceholder" placeholder="e.g. ahmed@example.com" required>
+                            <span class="form-error-msg" id="emailError" data-i18n="contact.form.emailError">Please enter a valid email address.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-i18n="contact.form.phoneLabel">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" data-i18n-placeholder="contact.form.phonePlaceholder" placeholder="e.g. +966 5X XXX XXXX">
+                            <span class="form-error-msg" id="phoneError" data-i18n="contact.form.phoneError">Please enter a valid phone number (8–15 digits).</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectType" data-i18n="contact.form.projectLabel">Project Type *</label>
+                            <select id="projectType" name="project" required>
+                                <option value="" data-i18n="contact.form.projectDefault">— Select Project Type —</option>
+                                <option value="residential" data-i18n="contact.form.projectRes">Residential Building</option>
+                                <option value="commercial" data-i18n="contact.form.projectCom">Commercial Complex</option>
+                                <option value="infrastructure" data-i18n="contact.form.projectInfra">Infrastructure / Highway</option>
+                                <option value="industrial" data-i18n="contact.form.projectIndus">Industrial Facility</option>
+                                <option value="renovation" data-i18n="contact.form.projectReno">Renovation / Retrofit</option>
+                                <option value="other" data-i18n="contact.form.projectOther">Other</option>
+                            </select>
+                            <span class="form-error-msg" id="projectTypeError" data-i18n="contact.form.projectError">Please select a project type.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="contact.form.msgLabel">Message *</label>
+                            <textarea id="message" name="message" rows="4" data-i18n-placeholder="contact.form.msgPlaceholder" placeholder="Tell us about your project requirements..." required></textarea>
+                            <span class="form-error-msg" id="messageError" data-i18n="contact.form.msgError">Please enter a message (at least 10 characters).</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="contact.form.submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+                        <div class="form-success-msg" id="formSuccessMsg">
+                            <i class="fa-solid fa-circle-check"></i> <span data-i18n="contact.form.success">Thank you! Your message has been received. Our team will contact you within 24 hours.</span>
+                        </div>
+                    </form>
+                </div>
+                <div data-aos="fade-left" data-aos-delay="250">
+                    <div class="contact__info">
+                        <div class="contact__info-card">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <h4 data-i18n="contact.info.addressTitle">Head Office</h4>
+                                <p data-i18n="contact.info.address">King Fahd Road, Al-Olaya District<br>Riyadh 12211, Saudi Arabia</p>
+                            </div>
+                        </div>
+                        <div class="contact__info-card">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <div>
+                                <h4 data-i18n="contact.info.phoneTitle">Call Us</h4>
+                                <p data-i18n="contact.info.phone">+966 11 234 5678<br>+966 50 987 6543</p>
+                            </div>
+                        </div>
+                        <div class="contact__info-card">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <h4 data-i18n="contact.info.emailTitle">Email</h4>
+                                <p data-i18n="contact.info.email">buildmaster2026@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact__info-card">
+                            <i class="fa-solid fa-clock"></i>
+                            <div>
+                                <h4 data-i18n="contact.info.hoursTitle">Working Hours</h4>
+                                <p data-i18n="contact.info.hours">Sun–Thu: 8:00 AM – 6:00 PM<br>Sat: 9:00 AM – 2:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact__map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3622.893745678901!2d46.6753!3d24.7136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQyJzQ5LjAiTiA0NsKwNDAnMzEuMSJF!5e0!3m2!1sen!2ssa!4v1715000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="BuildMaster Office Location"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__col">
+                    <h4 data-i18n="company.name">BuildMaster</h4>
+                    <p data-i18n="footer.desc">Engineering excellence since 2005. Building infrastructure that shapes communities and drives progress across the region.</p>
+                    <div class="footer__social">
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                    <a href="#hero" data-i18n="nav.home">Home</a>
+                    <a href="#services" data-i18n="nav.services">Services</a>
+                    <a href="#projects" data-i18n="nav.projects">Projects</a>
+                    <a href="#about" data-i18n="nav.about">About Us</a>
+                    <a href="#contact" data-i18n="nav.contact">Contact</a>
+                </div>
+                <div class="footer__col">
+                    <h4 data-i18n="footer.servicesTitle">Services</h4>
+                    <a href="#services" data-i18n="services.card1.title">Project Planning</a>
+                    <a href="#services" data-i18n="services.card2.title">Civil Works</a>
+                    <a href="#services" data-i18n="services.card3.title">MEP Engineering</a>
+                    <a href="#services" data-i18n="services.card4.title">Project Management</a>
+                </div>
+                <div class="footer__col">
+                    <h4 data-i18n="footer.contactTitle">Contact Info</h4>
+                    <p><i class="fa-solid fa-location-dot"></i> <span data-i18n="footer.addressShort">Riyadh, Saudi Arabia</span></p>
+                    <p><i class="fa-solid fa-phone"></i> +966 11 234 5678</p>
+                    <p><i class="fa-solid fa-envelope"></i> buildmaster2026@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <span data-i18n="footer.copyright">&copy; 2026 BuildMaster Engineering &amp; Construction. All rights reserved.</span>
+                <div class="footer__establish">
+                    <i class="fa-solid fa-calendar-alt"></i> Website established 2026
+                </div>
+                <div class="secure-badge">
+                    <i class="fa-solid fa-lock"></i> <span data-i18n="footer.secure">Secure &amp; Trusted Site (SSL)</span>
+                </div>
+                <div class="footer__designer">
+                    Designed by <strong>Eng. Eva</strong> &amp; <strong>Eng. Roushan</strong>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- CHAT WIDGET -->
+    <div class="chat-widget" id="chatWidget">
+        <button class="chat-widget__toggle" id="chatToggleBtn" aria-label="Open chat">
+            <i class="fa-solid fa-comment-dots"></i>
+            <i class="fa-solid fa-times"></i>
+        </button>
+        <div class="chat-widget__body">
+            <div class="chat-widget__header">
+                <i class="fa-solid fa-circle"></i> <span data-i18n="chat.header">Customer Support | Online</span>
+            </div>
+            <div class="chat-widget__messages" id="chatMessages">
+                <div class="chat-msg chat-msg--bot">
+                    <span data-i18n="chat.initial">👋 Hello! Welcome to BuildMaster. How can I help you today?</span>
+                </div>
+            </div>
+            <div class="chat-widget__quick-replies" id="chatQuickReplies">
+                <button class="chat-quick-btn" data-reply="ask_pricing" data-i18n="chat.quick1">💰 Ask about pricing</button>
+                <button class="chat-quick-btn" data-reply="request_quote" data-i18n="chat.quick2">📋 Request a quote</button>
+                <button class="chat-quick-btn" data-reply="check_status" data-i18n="chat.quick3">📊 Check project status</button>
+            </div>
+            <div class="chat-widget__input-row">
+                <input type="text" id="chatInput" data-i18n-placeholder="chat.placeholder" placeholder="Type your message…" aria-label="Chat message">
+                <button id="chatSendBtn" data-i18n="chat.send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS WIDGET -->
+    <div class="stats-widget" id="statsWidget">
+        <div class="stats-widget__item">
+            <div class="stats-widget__icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stats-widget__info">
+                <span class="stats-widget__number" id="visitorCount">0</span>
+                <span class="stats-widget__label">Visitors</span>
+            </div>
+        </div>
+        <div class="stats-widget__item">
+            <div class="stats-widget__icon"><i class="fa-solid fa-handshake"></i></div>
+            <div class="stats-widget__info">
+                <span class="stats-widget__number" id="customerCount">0</span>
+                <span class="stats-widget__label">Customers</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+        (function() {
+            console.log('Website loaded – BuildMaster Engineering');
+
+            // ==================== Formspree Endpoint ====================
+            const FORMSPREE_ENDPOINT = "https://formspree.io/f/mojrbrqe";
+
+            // ==================== Translations ====================
+            const translations = {
+                en: {
+                    'company.name': 'BuildMaster',
+                    'nav.home': 'Home', 'nav.services': 'Services', 'nav.projects': 'Projects', 'nav.about': 'About', 'nav.faq': 'FAQ', 'nav.testimonials': 'Reviews', 'nav.contact': 'Contact', 'nav.consultation': 'Free Consultation',
+                    'hero.badge': 'Trusted Since 2005', 'hero.title1': 'Building the', 'hero.title2': 'Future', 'hero.title3': 'One Structure at a Time',
+                    'hero.desc': 'BuildMaster Engineering delivers world‑class construction, infrastructure, and project management solutions across residential, commercial, and industrial sectors.',
+                    'hero.cta1': 'Request Free Consultation', 'hero.cta2': 'View Our Projects',
+                    'services.heading': 'Our Engineering Services', 'services.subtitle': 'Comprehensive solutions tailored to every phase of your construction project.',
+                    'services.card1.title': 'Project Planning & Design', 'services.card1.desc': 'Detailed architectural blueprints, 3D modeling, feasibility studies, and structural analysis to ensure a rock‑solid foundation before the first shovel hits the ground.',
+                    'services.card2.title': 'Civil Works & Infrastructure', 'services.card2.desc': 'Earthworks, road construction, drainage systems, bridges, and utility networks built with precision machinery and experienced crews.',
+                    'services.card3.title': 'MEP Engineering', 'services.card3.desc': 'Mechanical, electrical, and plumbing systems designed for efficiency, safety, and sustainability — from HVAC to fire protection and smart building controls.',
+                    'services.card4.title': 'Project Management', 'services.card4.desc': 'End‑to‑end oversight covering budgets, timelines, procurement, quality assurance, and on‑site safety so your project stays on track.',
+                    'projects.heading': 'Featured Projects', 'projects.subtitle': 'A showcase of our recent work across different sectors.',
+                    'projects.card1.badge': 'Completed 2024', 'projects.card1.title': 'Al‑Noor Tower Complex', 'projects.card1.location': 'Dubai, UAE', 'projects.card1.area': '48,000 m²', 'projects.card1.desc': 'A 34‑storey mixed‑use tower featuring luxury apartments, office space, and a rooftop sky garden. Completed on schedule with full MEP integration.',
+                    'projects.card2.badge': 'Completed 2023', 'projects.card2.title': 'Green Valley Infrastructure', 'projects.card2.location': 'Riyadh, KSA', 'projects.card2.area': '22 km highway', 'projects.card2.desc': 'A major highway corridor with three interchanges, stormwater drainage, and street lighting — improving regional connectivity for over 500,000 residents.',
+                    'projects.card3.badge': 'Completed 2024', 'projects.card3.title': 'Riviera Bridge Project', 'projects.card3.location': 'Alexandria, Egypt', 'projects.card3.area': '680 m span', 'projects.card3.desc': 'A cable‑stayed bridge designed for both vehicular and pedestrian traffic, featuring seismic dampers and a 120‑year design life.',
+                    'about.heading1': 'Engineering', 'about.heading2': 'Excellence', 'about.heading3': 'Since 2005',
+                    'about.para1': 'BuildMaster Engineering & Construction was founded with a single mission: to deliver infrastructure that stands the test of time. Over nearly two decades, we have grown from a small civil‑works contractor into a multidisciplinary firm with offices in four countries.',
+                    'about.para2': 'Our team of 200+ engineers, architects, and project managers brings together expertise in structural design, MEP systems, and large‑scale project logistics. We believe in transparent communication, rigorous safety protocols, and environmentally responsible construction.',
+                    'about.stat1': 'Projects Delivered', 'about.stat2': 'Years Experience', 'about.stat3': 'Countries', 'about.stat4': 'Team Members',
+                    'faq.heading': 'Frequently Asked Questions', 'faq.subtitle': 'Quick answers to common questions about our services and processes.',
+                    'faq.q1': 'What services does BuildMaster offer?', 'faq.a1': 'We offer a full spectrum of engineering and construction services including project planning & design, civil works & infrastructure, MEP engineering (mechanical, electrical, plumbing), and complete project management. We handle everything from initial feasibility studies to final handover.',
+                    'faq.q2': 'How long does a typical construction project take?', 'faq.a2': 'Timelines vary based on scope and complexity. A small residential building may take 8–12 months, while large commercial or infrastructure projects can span 18–36 months. During our initial consultation, we provide a detailed schedule with clear milestones.',
+                    'faq.q3': 'Do you provide safety guarantees on site?', 'faq.a3': 'Absolutely. Safety is our top priority. We maintain a rigorous safety management system compliant with ISO 45001 standards. Every site has a dedicated safety officer, daily toolbox talks, and zero‑tolerance policies for unsafe behaviour.',
+                    'faq.q4': 'Can I get a free consultation before committing?', 'faq.a4': 'Yes! We offer a no‑obligation free consultation where our engineers assess your requirements, answer your questions, and provide a preliminary budget estimate. Simply fill out the contact form or call us to schedule yours.',
+                    'faq.q5': 'What areas do you serve?', 'faq.a5': 'We operate across the Middle East and North Africa, with active projects in the UAE, Saudi Arabia, Egypt, and Jordan. We are also available for select international projects through our partnership network.',
+                    'testimonials.heading': 'Customer Testimonials', 'testimonials.subtitle': 'Leave your feedback or read what others say about us.',
+                    'testimonials.form.title': 'Leave a Comment', 'testimonials.form.namePlaceholder': 'Your name', 'testimonials.form.msgPlaceholder': 'Write your comment...', 'testimonials.form.submit': 'Submit Comment',
+                    'contact.heading': 'Get In Touch', 'contact.subtitle': 'Ready to start your project? Fill out the form and our team will respond within 24 hours.',
+                    'contact.form.title': 'Send Us a Message', 'contact.form.nameLabel': 'Full Name *', 'contact.form.namePlaceholder': 'e.g. Ahmed Al-Rashid', 'contact.form.nameError': 'Please enter your full name (at least 3 characters).',
+                    'contact.form.emailLabel': 'Email Address *', 'contact.form.emailPlaceholder': 'e.g. ahmed@example.com', 'contact.form.emailError': 'Please enter a valid email address.',
+                    'contact.form.phoneLabel': 'Phone Number', 'contact.form.phonePlaceholder': 'e.g. +966 5X XXX XXXX', 'contact.form.phoneError': 'Please enter a valid phone number (8–15 digits).',
+                    'contact.form.projectLabel': 'Project Type *', 'contact.form.projectDefault': '— Select Project Type —', 'contact.form.projectRes': 'Residential Building', 'contact.form.projectCom': 'Commercial Complex', 'contact.form.projectInfra': 'Infrastructure / Highway', 'contact.form.projectIndus': 'Industrial Facility', 'contact.form.projectReno': 'Renovation / Retrofit', 'contact.form.projectOther': 'Other', 'contact.form.projectError': 'Please select a project type.',
+                    'contact.form.msgLabel': 'Message *', 'contact.form.msgPlaceholder': 'Tell us about your project requirements...', 'contact.form.msgError': 'Please enter a message (at least 10 characters).',
+                    'contact.form.submit': 'Send Message', 'contact.form.success': 'Thank you! Your message has been received. Our team will contact you within 24 hours.',
+                    'contact.info.addressTitle': 'Head Office', 'contact.info.address': 'King Fahd Road, Al-Olaya District<br>Riyadh 12211, Saudi Arabia',
+                    'contact.info.phoneTitle': 'Call Us', 'contact.info.phone': '+966 11 234 5678<br>+966 50 987 6543',
+                    'contact.info.emailTitle': 'Email', 'contact.info.email': 'buildmaster2026@gmail.com',
+                    'contact.info.hoursTitle': 'Working Hours', 'contact.info.hours': 'Sun–Thu: 8:00 AM – 6:00 PM<br>Sat: 9:00 AM – 2:00 PM',
+                    'footer.desc': 'Engineering excellence since 2005. Building infrastructure that shapes communities and drives progress across the region.',
+                    'footer.quickLinks': 'Quick Links', 'footer.servicesTitle': 'Services', 'footer.contactTitle': 'Contact Info', 'footer.addressShort': 'Riyadh, Saudi Arabia',
+                    'footer.copyright': '© 2026 BuildMaster Engineering & Construction. All rights reserved.', 'footer.secure': 'Secure & Trusted Site (SSL)',
+                    'chat.header': 'Customer Support | Online', 'chat.initial': '👋 Hello! Welcome to BuildMaster. How can I help you today?',
+                    'chat.quick1': '💰 Ask about pricing', 'chat.quick2': '📋 Request a quote', 'chat.quick3': '📊 Check project status',
+                    'chat.placeholder': 'Type your message…', 'chat.send': 'Send',
+                    'chat.canned.pricing': 'Our pricing depends on the project scope and requirements. For a detailed estimate, please fill out the contact form or request a free consultation. A senior engineer will provide a preliminary quote within 24 hours.',
+                    'chat.canned.quote': 'Sure! Please share a few details about your project (type, approximate size, location), and we will prepare a customized quote. You can also fill the contact form on this page for a faster response.',
+                    'chat.canned.status': 'To check the status of an ongoing project, please provide your project reference number. Alternatively, call our support line at +966 11 234 5678 and our team will assist you immediately.',
+                    'chat.canned.default': 'Thank you for your message! Our team will review it and get back to you within 24 hours. For urgent inquiries, please call +966 11 234 5678.',
+                    'chat.canned.hello': 'Hello! How can I assist you today? Feel free to ask about our services, request a quote, or check on a project.',
+                    'chat.canned.hi': 'Hi there! 👋 How can I help you with your construction needs today?',
+                    'chat.canned.help': 'I am here to help! You can ask about pricing, request a quote, or check project status. What would you like to know?',
+                    'chat.canned.services': 'We offer Project Planning & Design, Civil Works & Infrastructure, MEP Engineering, and full Project Management services. Which one interests you?',
+                    'chat.canned.contact': 'You can reach us at buildmaster2026@gmail.com or call +966 11 234 5678. Our office is in Riyadh, Saudi Arabia, open Sun–Thu 8 AM to 6 PM.',
+                    'chat.canned.thanks': 'You\'re very welcome! 😊 Is there anything else I can help with?',
+                },
+                ar: {
+                    'company.name': 'بيلد ماستر',
+                    'nav.home': 'الرئيسية', 'nav.services': 'الخدمات', 'nav.projects': 'المشاريع', 'nav.about': 'من نحن', 'nav.faq': 'الأسئلة الشائعة', 'nav.testimonials': 'آراء العملاء', 'nav.contact': 'اتصل بنا', 'nav.consultation': 'استشارة مجانية',
+                    'hero.badge': 'موثوق منذ 2005', 'hero.title1': 'نبني', 'hero.title2': 'المستقبل', 'hero.title3': 'مبنى تلو الآخر',
+                    'hero.desc': 'تقدم بيلد ماستر الهندسية حلولاً عالمية في البناء والبنية التحتية وإدارة المشاريع عبر القطاعات السكنية والتجارية والصناعية.',
+                    'hero.cta1': 'اطلب استشارة مجانية', 'hero.cta2': 'شاهد مشاريعنا',
+                    'services.heading': 'خدماتنا الهندسية', 'services.subtitle': 'حلول شاملة مصممة خصيصاً لكل مرحلة من مراحل مشروعك الإنشائي.',
+                    'services.card1.title': 'تخطيط وتصميم المشاريع', 'services.card1.desc': 'مخططات معمارية تفصيلية، نمذجة ثلاثية الأبعاد، دراسات جدوى، وتحليل إنشائي لضمان أساس متين قبل بدء العمل.',
+                    'services.card2.title': 'الأعمال المدنية والبنية التحتية', 'services.card2.desc': 'أعمال الحفر، بناء الطرق، أنظمة الصرف الصحي، الجسور، وشبكات المرافق بأحدث المعدات وطواقم ذات خبرة.',
+                    'services.card3.title': 'هندسة الميكانيك والكهرباء والسباكة', 'services.card3.desc': 'أنظمة ميكانيكية وكهربائية وصحية مصممة لتحقيق الكفاءة والأمان والاستدامة – من التكييف إلى الحماية من الحرائق.',
+                    'services.card4.title': 'إدارة المشاريع', 'services.card4.desc': 'إشراف كامل على الميزانيات والجداول الزمنية والمشتريات وضمان الجودة والسلامة في الموقع ليبقى مشروعك على المسار الصحيح.',
+                    'projects.heading': 'مشاريع مميزة', 'projects.subtitle': 'معرض لأحدث أعمالنا في مختلف القطاعات.',
+                    'projects.card1.badge': 'اكتمل 2024', 'projects.card1.title': 'مجمع برج النور', 'projects.card1.location': 'دبي، الإمارات', 'projects.card1.area': '48,000 متر مربع', 'projects.card1.desc': 'برج متعدد الاستخدامات من 34 طابقاً يضم شققاً فاخرة ومساحات مكتبية وحديقة على السطح. تم إنجازه في الموعد المحدد بتكامل كامل لأنظمة الميكانيك والكهرباء.',
+                    'projects.card2.badge': 'اكتمل 2023', 'projects.card2.title': 'مشروع الوادي الأخضر للبنية التحتية', 'projects.card2.location': 'الرياض، السعودية', 'projects.card2.area': 'طريق سريع 22 كم', 'projects.card2.desc': 'ممر طرق رئيسي بثلاثة تقاطعات وتصريف مياه الأمطار وإنارة الشوارع – مما يحسن الربط الإقليمي لأكثر من 500,000 نسمة.',
+                    'projects.card3.badge': 'اكتمل 2024', 'projects.card3.title': 'جسر الريفيرا', 'projects.card3.location': 'الإسكندرية، مصر', 'projects.card3.area': 'امتداد 680 م', 'projects.card3.desc': 'جسر معلق بالكوابل صمم للمركبات والمشاة، مزود بمخمدات زلزالية وعمر تصميمي 120 عاماً.',
+                    'about.heading1': 'الهندسة', 'about.heading2': 'بامتياز', 'about.heading3': 'منذ 2005',
+                    'about.para1': 'تأسست بيلد ماستر للهندسة والمقاولات بمهمة واحدة: تقديم بنية تحتية تصمد أمام اختبار الزمن. على مدار عقدين تقريباً، نمونا من مقاول أعمال مدنية صغير إلى شركة متعددة التخصصات ولها مكاتب في أربع دول.',
+                    'about.para2': 'يجمع فريقنا المكون من أكثر من 200 مهندس ومعماري ومدير مشروع بين الخبرة في التصميم الإنشائي وأنظمة الميكانيك والكهرباء والسباكة والخدمات اللوجستية للمشاريع الكبيرة. نؤمن بالتواصل الشفاف وبروتوكولات السلامة الصارمة والبناء المسؤول بيئياً.',
+                    'about.stat1': 'مشروع منجز', 'about.stat2': 'عاماً من الخبرة', 'about.stat3': 'دولة', 'about.stat4': 'عضو فريق',
+                    'faq.heading': 'الأسئلة الشائعة', 'faq.subtitle': 'إجابات سريعة على الأسئلة الشائعة حول خدماتنا وعملياتنا.',
+                    'faq.q1': 'ما الخدمات التي تقدمها بيلد ماستر؟', 'faq.a1': 'نقدم مجموعة كاملة من خدمات الهندسة والبناء تشمل تخطيط وتصميم المشاريع، الأعمال المدنية والبنية التحتية، هندسة الميكانيك والكهرباء والسباكة، وإدارة المشاريع المتكاملة. نتعامل مع كل شيء بدءاً من دراسات الجدوى الأولية وحتى التسليم النهائي.',
+                    'faq.q2': 'كم يستغرق مشروع البناء النموذجي؟', 'faq.a2': 'تختلف المدد حسب النطاق والتعقيد. قد يستغرق المبنى السكني الصغير 8-12 شهراً، بينما قد تمتد المشاريع التجارية أو البنية التحتية الكبيرة من 18 إلى 36 شهراً. خلال الاستشارة الأولية نقدم جدولاً زمنياً مفصلاً بمراحل واضحة.',
+                    'faq.q3': 'هل تقدمون ضمانات سلامة في الموقع؟', 'faq.a3': 'بالتأكيد. السلامة هي أولويتنا القصوى. نطبق نظام إدارة سلامة صارم متوافق مع معايير ISO 45001. يوجد في كل موقع ضابط سلامة مخصص وجلسات توعية يومية وسياسات عدم تسامح مطلقاً مع السلوك غير الآمن.',
+                    'faq.q4': 'هل يمكنني الحصول على استشارة مجانية قبل الالتزام؟', 'faq.a4': 'نعم! نقدم استشارة مجانية دون أي التزام حيث يقوم مهندسونا بتقييم متطلباتك والإجابة عن أسئلتك وتقدير ميزانية أولي. ما عليك سوى ملء نموذج الاتصال أو الاتصال بنا لتحديد موعد.',
+                    'faq.q5': 'ما المناطق التي تخدمونها؟', 'faq.a5': 'نعمل في جميع أنحاء الشرق الأوسط وشمال أفريقيا، مع مشاريع نشطة في الإمارات والسعودية ومصر والأردن. كما نتوفر لمشاريع دولية مختارة عبر شبكة شركائنا.',
+                    'testimonials.heading': 'آراء العملاء', 'testimonials.subtitle': 'اترك تعليقك أو اقرأ ما يقوله الآخرون عنا.',
+                    'testimonials.form.title': 'اترك تعليقاً', 'testimonials.form.namePlaceholder': 'اسمك', 'testimonials.form.msgPlaceholder': 'اكتب تعليقك...', 'testimonials.form.submit': 'إرسال التعليق',
+                    'contact.heading': 'تواصل معنا', 'contact.subtitle': 'هل أنت مستعد لبدء مشروعك؟ املأ النموذج وسيرد عليك فريقنا خلال 24 ساعة.',
+                    'contact.form.title': 'أرسل لنا رسالة', 'contact.form.nameLabel': 'الاسم الكامل *', 'contact.form.namePlaceholder': 'مثال: أحمد الراشد', 'contact.form.nameError': 'يرجى إدخال اسمك الكامل (3 أحرف على الأقل).',
+                    'contact.form.emailLabel': 'البريد الإلكتروني *', 'contact.form.emailPlaceholder': 'مثال: ahmed@example.com', 'contact.form.emailError': 'يرجى إدخال بريد إلكتروني صحيح.',
+                    'contact.form.phoneLabel': 'رقم الهاتف', 'contact.form.phonePlaceholder': 'مثال: 966 5X XXX XXXX+', 'contact.form.phoneError': 'يرجى إدخال رقم هاتف صحيح (8-15 رقماً).',
+                    'contact.form.projectLabel': 'نوع المشروع *', 'contact.form.projectDefault': '— اختر نوع المشروع —', 'contact.form.projectRes': 'مبنى سكني', 'contact.form.projectCom': 'مجمع تجاري', 'contact.form.projectInfra': 'بنية تحتية / طريق سريع', 'contact.form.projectIndus': 'منشأة صناعية', 'contact.form.projectReno': 'ترميم / تحديث', 'contact.form.projectOther': 'أخرى', 'contact.form.projectError': 'يرجى اختيار نوع المشروع.',
+                    'contact.form.msgLabel': 'الرسالة *', 'contact.form.msgPlaceholder': 'أخبرنا عن متطلبات مشروعك...', 'contact.form.msgError': 'يرجى إدخال رسالة (10 أحرف على الأقل).',
+                    'contact.form.submit': 'إرسال الرسالة', 'contact.form.success': 'شكراً لك! تم استلام رسالتك. سيتواصل معك فريقنا خلال 24 ساعة.',
+                    'contact.info.addressTitle': 'المكتب الرئيسي', 'contact.info.address': 'طريق الملك فهد، حي العليا<br>الرياض 12211، المملكة العربية السعودية',
+                    'contact.info.phoneTitle': 'اتصل بنا', 'contact.info.phone': '+966 11 234 5678<br>+966 50 987 6543',
+                    'contact.info.emailTitle': 'البريد الإلكتروني', 'contact.info.email': 'buildmaster2026@gmail.com',
+                    'contact.info.hoursTitle': 'ساعات العمل', 'contact.info.hours': 'الأحد–الخميس: 8:00 ص – 6:00 م<br>السبت: 9:00 ص – 2:00 م',
+                    'footer.desc': 'التميز الهندسي منذ 2005. بناء البنية التحتية التي تشكل المجتمعات وتدفع عجلة التقدم في المنطقة.',
+                    'footer.quickLinks': 'روابط سريعة', 'footer.servicesTitle': 'الخدمات', 'footer.contactTitle': 'معلومات الاتصال', 'footer.addressShort': 'الرياض، المملكة العربية السعودية',
+                    'footer.copyright': '© 2026 بيلد ماستر للهندسة والمقاولات. جميع الحقوق محفوظة.', 'footer.secure': 'موقع آمن وموثوق (SSL)',
+                    'chat.header': 'دعم العملاء | متصل', 'chat.initial': '👋 مرحباً! أهلاً بك في بيلد ماستر. كيف يمكنني مساعدتك؟',
+                    'chat.quick1': '💰 اسأل عن الأسعار', 'chat.quick2': '📋 اطلب عرض سعر', 'chat.quick3': '📊 تحقق من حالة المشروع',
+                    'chat.placeholder': 'اكتب رسالتك…', 'chat.send': 'إرسال',
+                    'chat.canned.pricing': 'أسعارنا تعتمد على نطاق المشروع ومتطلباته. للحصول على تقدير مفصل، يرجى ملء نموذج الاتصال أو طلب استشارة مجانية. سيقدم مهندس أول عرض سعر مبدئي خلال 24 ساعة.',
+                    'chat.canned.quote': 'بالتأكيد! يرجى مشاركة بعض التفاصيل حول مشروعك (النوع، والحجم التقريبي، والموقع)، وسنقوم بإعداد عرض سعر مخصص. يمكنك أيضاً ملء نموذج الاتصال للحصول على رد أسرع.',
+                    'chat.canned.status': 'للتحقق من حالة مشروع قائم، يرجى تقديم رقم المرجع الخاص بالمشروع. أو اتصل على +966 11 234 5678 وسيساعدك فريقنا فوراً.',
+                    'chat.canned.default': 'شكراً على رسالتك! سيراجعها فريقنا ويتواصل معك خلال 24 ساعة. للاستفسارات العاجلة، اتصل على +966 11 234 5678.',
+                    'chat.canned.hello': 'أهلاً! كيف يمكنني مساعدتك اليوم؟ لا تتردد في السؤال عن خدماتنا أو طلب عرض سعر أو متابعة مشروع.',
+                    'chat.canned.hi': 'مرحباً! 👋 كيف يمكنني مساعدتك في احتياجاتك الإنشائية اليوم؟',
+                    'chat.canned.help': 'أنا هنا للمساعدة! يمكنك السؤال عن الأسعار أو طلب عرض سعر أو التحقق من حالة المشروع. ماذا تود معرفته؟',
+                    'chat.canned.services': 'نقدم تخطيط وتصميم المشاريع، الأعمال المدنية والبنية التحتية، هندسة الميكانيك والكهرباء والسباكة، وإدارة المشاريع المتكاملة. أيها يثير اهتمامك؟',
+                    'chat.canned.contact': 'يمكنك التواصل معنا على buildmaster2026@gmail.com أو الاتصال على +966 11 234 5678. مكتبنا في الرياض، السعودية، مفتوح من الأحد إلى الخميس 8 صباحاً حتى 6 مساءً.',
+                    'chat.canned.thanks': 'على الرحب والسعة! 😊 هل هناك شيء آخر يمكنني المساعدة به؟',
+                },
+                fr: {
+                    'company.name': 'BuildMaster',
+                    'nav.home': 'Accueil', 'nav.services': 'Services', 'nav.projects': 'Projets', 'nav.about': 'À propos', 'nav.faq': 'FAQ', 'nav.testimonials': 'Avis', 'nav.contact': 'Contact', 'nav.consultation': 'Consultation gratuite',
+                    'hero.badge': 'De confiance depuis 2005', 'hero.title1': 'Construisons', 'hero.title2': 'l\'avenir', 'hero.title3': 'une structure à la fois',
+                    'hero.desc': 'BuildMaster Engineering propose des solutions de construction, d\'infrastructure et de gestion de projet de classe mondiale pour les secteurs résidentiel, commercial et industriel.',
+                    'hero.cta1': 'Demander une consultation gratuite', 'hero.cta2': 'Voir nos projets',
+                    'services.heading': 'Nos services d\'ingénierie', 'services.subtitle': 'Des solutions complètes adaptées à chaque phase de votre projet de construction.',
+                    'services.card1.title': 'Planification et conception', 'services.card1.desc': 'Plans architecturaux détaillés, modélisation 3D, études de faisabilité et analyses structurelles pour garantir des fondations solides.',
+                    'services.card2.title': 'Génie civil et infrastructures', 'services.card2.desc': 'Terrassement, construction de routes, systèmes de drainage, ponts et réseaux de services publics réalisés avec des machines de précision.',
+                    'services.card3.title': 'Ingénierie MEP', 'services.card3.desc': 'Systèmes mécaniques, électriques et de plomberie conçus pour l\'efficacité, la sécurité et la durabilité.',
+                    'services.card4.title': 'Gestion de projet', 'services.card4.desc': 'Supervision complète des budgets, des délais, des achats, de l\'assurance qualité et de la sécurité sur site.',
+                    'projects.heading': 'Projets phares', 'projects.subtitle': 'Un aperçu de nos réalisations récentes dans différents secteurs.',
+                    'projects.card1.badge': 'Achevé en 2024', 'projects.card1.title': 'Tour Al‑Noor', 'projects.card1.location': 'Dubaï, EAU', 'projects.card1.area': '48 000 m²', 'projects.card1.desc': 'Une tour à usage mixte de 34 étages avec appartements de luxe, espaces de bureaux et jardin sur le toit.',
+                    'projects.card2.badge': 'Achevé en 2023', 'projects.card2.title': 'Infrastructure Green Valley', 'projects.card2.location': 'Riyad, Arabie Saoudite', 'projects.card2.area': 'Autoroute de 22 km', 'projects.card2.desc': 'Un important corridor routier avec trois échangeurs, drainage des eaux pluviales et éclairage public.',
+                    'projects.card3.badge': 'Achevé en 2024', 'projects.card3.title': 'Pont Riviera', 'projects.card3.location': 'Alexandrie, Égypte', 'projects.card3.area': 'Portée de 680 m', 'projects.card3.desc': 'Un pont à haubans conçu pour la circulation automobile et piétonne, avec amortisseurs sismiques.',
+                    'about.heading1': 'Ingénierie', 'about.heading2': 'd\'excellence', 'about.heading3': 'Depuis 2005',
+                    'about.para1': 'BuildMaster a été fondée avec une mission unique : fournir des infrastructures qui résistent à l\'épreuve du temps. En près de deux décennies, nous sommes passés d\'une petite entreprise de génie civil à une société pluridisciplinaire.',
+                    'about.para2': 'Notre équipe de plus de 200 ingénieurs, architectes et chefs de projet allie expertise en conception structurelle, systèmes MEP et logistique de projets à grande échelle.',
+                    'about.stat1': 'Projets réalisés', 'about.stat2': 'Années d\'expérience', 'about.stat3': 'Pays', 'about.stat4': 'Membres de l\'équipe',
+                    'faq.heading': 'Questions fréquentes', 'faq.subtitle': 'Réponses rapides aux questions courantes sur nos services.',
+                    'faq.q1': 'Quels services propose BuildMaster ?', 'faq.a1': 'Nous offrons une gamme complète de services d\'ingénierie et de construction : planification, génie civil, MEP et gestion de projet.',
+                    'faq.q2': 'Combien de temps dure un projet de construction type ?', 'faq.a2': 'Cela varie. Un petit bâtiment résidentiel peut prendre 8 à 12 mois, les grands projets 18 à 36 mois.',
+                    'faq.q3': 'Garantissez-vous la sécurité sur le chantier ?', 'faq.a3': 'Absolument. La sécurité est notre priorité. Nous appliquons des normes strictes ISO 45001 avec des agents de sécurité dédiés.',
+                    'faq.q4': 'Puis-je obtenir une consultation gratuite ?', 'faq.a4': 'Oui ! Nous offrons une consultation sans engagement. Nos ingénieurs évaluent vos besoins et fournissent un budget préliminaire.',
+                    'faq.q5': 'Quelles zones desservez-vous ?', 'faq.a5': 'Nous opérons au Moyen‑Orient et en Afrique du Nord : EAU, Arabie Saoudite, Égypte, Jordanie, et projets internationaux sélectionnés.',
+                    'testimonials.heading': 'Avis des clients', 'testimonials.subtitle': 'Laissez votre avis ou lisez ce que les autres disent de nous.',
+                    'testimonials.form.title': 'Laisser un commentaire', 'testimonials.form.namePlaceholder': 'Votre nom', 'testimonials.form.msgPlaceholder': 'Écrivez votre commentaire...', 'testimonials.form.submit': 'Envoyer le commentaire',
+                    'contact.heading': 'Contactez-nous', 'contact.subtitle': 'Prêt à démarrer votre projet ? Remplissez le formulaire, nous répondons sous 24 h.',
+                    'contact.form.title': 'Envoyez-nous un message', 'contact.form.nameLabel': 'Nom complet *', 'contact.form.namePlaceholder': 'ex. Ahmed Al-Rashid', 'contact.form.nameError': 'Veuillez entrer votre nom complet (au moins 3 caractères).',
+                    'contact.form.emailLabel': 'Email *', 'contact.form.emailPlaceholder': 'ex. ahmed@example.com', 'contact.form.emailError': 'Veuillez entrer un email valide.',
+                    'contact.form.phoneLabel': 'Téléphone', 'contact.form.phonePlaceholder': 'ex. +33 6 12 34 56 78', 'contact.form.phoneError': 'Numéro de téléphone invalide (8–15 chiffres).',
+                    'contact.form.projectLabel': 'Type de projet *', 'contact.form.projectDefault': '— Sélectionnez —', 'contact.form.projectRes': 'Résidentiel', 'contact.form.projectCom': 'Complexe commercial', 'contact.form.projectInfra': 'Infrastructure / Autoroute', 'contact.form.projectIndus': 'Industriel', 'contact.form.projectReno': 'Rénovation', 'contact.form.projectOther': 'Autre', 'contact.form.projectError': 'Veuillez sélectionner un type de projet.',
+                    'contact.form.msgLabel': 'Message *', 'contact.form.msgPlaceholder': 'Décrivez votre projet...', 'contact.form.msgError': 'Message trop court (min. 10 caractères).',
+                    'contact.form.submit': 'Envoyer', 'contact.form.success': 'Merci ! Votre message a été reçu. Notre équipe vous contactera sous 24 h.',
+                    'contact.info.addressTitle': 'Siège social', 'contact.info.address': 'King Fahd Road, Al-Olaya District<br>Riyadh 12211, Arabie Saoudite',
+                    'contact.info.phoneTitle': 'Téléphone', 'contact.info.phone': '+966 11 234 5678<br>+966 50 987 6543',
+                    'contact.info.emailTitle': 'Email', 'contact.info.email': 'buildmaster2026@gmail.com',
+                    'contact.info.hoursTitle': 'Heures d\'ouverture', 'contact.info.hours': 'Dim–Jeu: 8h00 – 18h00<br>Sam: 9h00 – 14h00',
+                    'footer.desc': 'Excellence en ingénierie depuis 2005. Des infrastructures qui façonnent les communautés.',
+                    'footer.quickLinks': 'Liens rapides', 'footer.servicesTitle': 'Services', 'footer.contactTitle': 'Contact', 'footer.addressShort': 'Riyad, Arabie Saoudite',
+                    'footer.copyright': '© 2026 BuildMaster Engineering & Construction. Tous droits réservés.', 'footer.secure': 'Site sécurisé et de confiance (SSL)',
+                    'chat.header': 'Support client | En ligne', 'chat.initial': '👋 Bonjour ! Bienvenue chez BuildMaster. Comment puis-je vous aider ?',
+                    'chat.quick1': '💰 Demander les tarifs', 'chat.quick2': '📋 Demander un devis', 'chat.quick3': '📊 Voir l\'état du projet',
+                    'chat.placeholder': 'Saisissez votre message…', 'chat.send': 'Envoyer',
+                    'chat.canned.pricing': 'Nos tarifs dépendent du projet. Pour un devis détaillé, remplissez le formulaire de contact. Un ingénieur vous répondra sous 24 h.',
+                    'chat.canned.quote': 'Bien sûr ! Donnez-nous quelques détails sur votre projet (type, taille, lieu) et nous préparerons un devis personnalisé.',
+                    'chat.canned.status': 'Pour vérifier l\'avancement, merci de fournir votre référence projet. Ou appelez le +966 11 234 5678.',
+                    'chat.canned.default': 'Merci pour votre message ! Nous vous recontacterons sous 24 h. Pour toute urgence, appelez le +966 11 234 5678.',
+                    'chat.canned.hello': 'Bonjour ! Comment puis-je vous aider ?',
+                    'chat.canned.hi': 'Salut ! 👋 Comment vous aider avec votre projet de construction ?',
+                    'chat.canned.help': 'Je peux vous renseigner sur les tarifs, les devis ou l\'état des projets. Que voulez-vous savoir ?',
+                    'chat.canned.services': 'Nous proposons planification, génie civil, MEP et gestion de projet. Lequel vous intéresse ?',
+                    'chat.canned.contact': 'Contactez-nous à buildmaster2026@gmail.com ou au +966 11 234 5678. Bureau à Riyad.',
+                    'chat.canned.thanks': 'Avec plaisir ! 😊 Autre chose ?',
+                },
+                de: {
+                    'company.name': 'BuildMaster',
+                    'nav.home': 'Start', 'nav.services': 'Leistungen', 'nav.projects': 'Projekte', 'nav.about': 'Über uns', 'nav.faq': 'FAQ', 'nav.testimonials': 'Bewertungen', 'nav.contact': 'Kontakt', 'nav.consultation': 'Kostenlose Beratung',
+                    'hero.badge': 'Vertrauen seit 2005', 'hero.title1': 'Wir bauen die', 'hero.title2': 'Zukunft', 'hero.title3': 'Bauwerk für Bauwerk',
+                    'hero.desc': 'BuildMaster Engineering bietet erstklassige Bau-, Infrastruktur- und Projektmanagementlösungen.',
+                    'hero.cta1': 'Kostenlose Beratung anfordern', 'hero.cta2': 'Unsere Projekte ansehen',
+                    'services.heading': 'Unsere Ingenieurdienstleistungen', 'services.subtitle': 'Umfassende Lösungen für jede Phase Ihres Bauprojekts.',
+                    'services.card1.title': 'Projektplanung & Design', 'services.card1.desc': 'Detaillierte Baupläne, 3D-Modellierung, Machbarkeitsstudien und Statik für ein solides Fundament.',
+                    'services.card2.title': 'Tiefbau & Infrastruktur', 'services.card2.desc': 'Erdarbeiten, Straßenbau, Entwässerungssysteme, Brücken und Versorgungsnetze.',
+                    'services.card3.title': 'MEP-Engineering', 'services.card3.desc': 'Mechanische, elektrische und sanitäre Systeme für Effizienz, Sicherheit und Nachhaltigkeit.',
+                    'services.card4.title': 'Projektmanagement', 'services.card4.desc': 'Komplette Überwachung von Budgets, Zeitplänen, Beschaffung und Qualitätssicherung.',
+                    'projects.heading': 'Ausgewählte Projekte', 'projects.subtitle': 'Ein Einblick in unsere aktuellen Arbeiten.',
+                    'projects.card1.badge': 'Fertiggestellt 2024', 'projects.card1.title': 'Al‑Noor Tower Complex', 'projects.card1.location': 'Dubai, UAE', 'projects.card1.area': '48.000 m²', 'projects.card1.desc': '34-stöckiger Mischnutzturm mit Luxusapartments, Büros und Dachgarten.',
+                    'projects.card2.badge': 'Fertiggestellt 2023', 'projects.card2.title': 'Green Valley Infrastruktur', 'projects.card2.location': 'Riad, KSA', 'projects.card2.area': '22 km Autobahn', 'projects.card2.desc': 'Wichtiger Verkehrskorridor mit drei Anschlussstellen und Straßenbeleuchtung.',
+                    'projects.card3.badge': 'Fertiggestellt 2024', 'projects.card3.title': 'Riviera-Brücke', 'projects.card3.location': 'Alexandria, Ägypten', 'projects.card3.area': '680 m Spannweite', 'projects.card3.desc': 'Schrägseilbrücke für Fahrzeuge und Fußgänger mit Erdbebendämpfern.',
+                    'about.heading1': 'Ingenieur-', 'about.heading2': 'Exzellenz', 'about.heading3': 'seit 2005',
+                    'about.para1': 'BuildMaster wurde gegründet, um langlebige Infrastruktur zu schaffen. In fast 20 Jahren wuchsen wir zu einem multidisziplinären Unternehmen.',
+                    'about.para2': 'Unser Team aus über 200 Ingenieuren, Architekten und Projektmanagern vereint Fachwissen in Tragwerksplanung, MEP-Systemen und Großprojektlogistik.',
+                    'about.stat1': 'Projekte abgeschlossen', 'about.stat2': 'Jahre Erfahrung', 'about.stat3': 'Länder', 'about.stat4': 'Teammitglieder',
+                    'faq.heading': 'Häufig gestellte Fragen', 'faq.subtitle': 'Schnelle Antworten auf häufige Fragen.',
+                    'faq.q1': 'Welche Dienstleistungen bietet BuildMaster an?', 'faq.a1': 'Wir bieten Planung, Tiefbau, MEP-Engineering und Projektmanagement aus einer Hand.',
+                    'faq.q2': 'Wie lange dauert ein typisches Bauprojekt?', 'faq.a2': 'Je nach Umfang: Wohngebäude 8–12 Monate, große Projekte 18–36 Monate.',
+                    'faq.q3': 'Bieten Sie Sicherheitsgarantien?', 'faq.a3': 'Ja. Sicherheit hat oberste Priorität. Wir arbeiten nach ISO 45001 mit eigenen Sicherheitsbeauftragten.',
+                    'faq.q4': 'Kann ich eine kostenlose Erstberatung erhalten?', 'faq.a4': 'Selbstverständlich! Unsere Ingenieure bewerten Ihren Bedarf und erstellen eine erste Kostenschätzung.',
+                    'faq.q5': 'In welchen Regionen sind Sie tätig?', 'faq.a5': 'Naher Osten und Nordafrika mit Schwerpunkt VAE, Saudi-Arabien, Ägypten und Jordanien.',
+                    'testimonials.heading': 'Kundenbewertungen', 'testimonials.subtitle': 'Hinterlassen Sie Ihr Feedback oder lesen Sie, was andere über uns sagen.',
+                    'testimonials.form.title': 'Kommentar hinterlassen', 'testimonials.form.namePlaceholder': 'Ihr Name', 'testimonials.form.msgPlaceholder': 'Schreiben Sie Ihren Kommentar...', 'testimonials.form.submit': 'Kommentar absenden',
+                    'contact.heading': 'Kontaktieren Sie uns', 'contact.subtitle': 'Starten Sie Ihr Projekt – wir antworten innerhalb von 24 Stunden.',
+                    'contact.form.title': 'Nachricht senden', 'contact.form.nameLabel': 'Vollständiger Name *', 'contact.form.namePlaceholder': 'z. B. Ahmed Al-Rashid', 'contact.form.nameError': 'Bitte geben Sie Ihren vollständigen Namen ein.',
+                    'contact.form.emailLabel': 'E-Mail *', 'contact.form.emailPlaceholder': 'z. B. ahmed@example.com', 'contact.form.emailError': 'Bitte eine gültige E-Mail-Adresse eingeben.',
+                    'contact.form.phoneLabel': 'Telefon', 'contact.form.phonePlaceholder': 'z. B. +49 30 123456', 'contact.form.phoneError': 'Ungültige Telefonnummer.',
+                    'contact.form.projectLabel': 'Projekttyp *', 'contact.form.projectDefault': '— Bitte wählen —', 'contact.form.projectRes': 'Wohngebäude', 'contact.form.projectCom': 'Gewerbekomplex', 'contact.form.projectInfra': 'Infrastruktur / Autobahn', 'contact.form.projectIndus': 'Industrieanlage', 'contact.form.projectReno': 'Sanierung', 'contact.form.projectOther': 'Sonstiges', 'contact.form.projectError': 'Bitte Projekttyp wählen.',
+                    'contact.form.msgLabel': 'Nachricht *', 'contact.form.msgPlaceholder': 'Beschreiben Sie Ihr Projekt...', 'contact.form.msgError': 'Nachricht zu kurz.',
+                    'contact.form.submit': 'Senden', 'contact.form.success': 'Vielen Dank! Ihr Anliegen wurde übermittelt.',
+                    'contact.info.addressTitle': 'Hauptsitz', 'contact.info.address': 'King Fahd Road, Al-Olaya District<br>Riad 12211, Saudi-Arabien',
+                    'contact.info.phoneTitle': 'Telefon', 'contact.info.phone': '+966 11 234 5678<br>+966 50 987 6543',
+                    'contact.info.emailTitle': 'E-Mail', 'contact.info.email': 'buildmaster2026@gmail.com',
+                    'contact.info.hoursTitle': 'Öffnungszeiten', 'contact.info.hours': 'So–Do: 8–18 Uhr<br>Sa: 9–14 Uhr',
+                    'footer.desc': 'Ingenieurkompetenz seit 2005. Wir bauen Infrastruktur, die Gemeinschaften formt.',
+                    'footer.quickLinks': 'Schnellzugriff', 'footer.servicesTitle': 'Leistungen', 'footer.contactTitle': 'Kontakt', 'footer.addressShort': 'Riad, Saudi-Arabien',
+                    'footer.copyright': '© 2026 BuildMaster Engineering & Construction. Alle Rechte vorbehalten.', 'footer.secure': 'Sichere & vertrauenswürdige Website (SSL)',
+                    'chat.header': 'Kundenservice | Online', 'chat.initial': '👋 Hallo! Willkommen bei BuildMaster. Wie kann ich helfen?',
+                    'chat.quick1': '💰 Preise anfragen', 'chat.quick2': '📋 Angebot anfordern', 'chat.quick3': '📊 Projektstatus prüfen',
+                    'chat.placeholder': 'Nachricht eingeben…', 'chat.send': 'Senden',
+                    'chat.canned.pricing': 'Unsere Preise sind projektabhängig. Für eine detaillierte Schätzung nutzen Sie bitte das Kontaktformular.',
+                    'chat.canned.quote': 'Gerne! Teilen Sie uns Projektdetails mit, und wir erstellen ein individuelles Angebot.',
+                    'chat.canned.status': 'Um den Status zu prüfen, geben Sie bitte Ihre Projektnummer an. Oder rufen Sie an: +966 11 234 5678.',
+                    'chat.canned.default': 'Danke für Ihre Nachricht! Wir melden uns innerhalb von 24 Stunden.',
+                    'chat.canned.hello': 'Hallo! Wie kann ich Ihnen helfen?',
+                    'chat.canned.hi': 'Hi! 👋 Wie kann ich bei Ihrem Bauvorhaben unterstützen?',
+                    'chat.canned.help': 'Ich helfe bei Preisen, Angeboten oder Projektstatus. Was interessiert Sie?',
+                    'chat.canned.services': 'Wir bieten Planung, Tiefbau, MEP und Projektmanagement. Was davon?',
+                    'chat.canned.contact': 'Erreichen Sie uns unter buildmaster2026@gmail.com oder +966 11 234 5678.',
+                    'chat.canned.thanks': 'Gern geschehen! 😊 Noch etwas?',
+                },
+                ru: {
+                    'company.name': 'BuildMaster',
+                    'nav.home': 'Главная', 'nav.services': 'Услуги', 'nav.projects': 'Проекты', 'nav.about': 'О нас', 'nav.faq': 'Вопросы', 'nav.testimonials': 'Отзывы', 'nav.contact': 'Контакты', 'nav.consultation': 'Бесплатная консультация',
+                    'hero.badge': 'Доверие с 2005 года', 'hero.title1': 'Строим', 'hero.title2': 'будущее', 'hero.title3': 'сооружение за сооружением',
+                    'hero.desc': 'BuildMaster Engineering предлагает первоклассные решения в области строительства, инфраструктуры и управления проектами.',
+                    'hero.cta1': 'Запросить консультацию', 'hero.cta2': 'Смотреть проекты',
+                    'services.heading': 'Наши инженерные услуги', 'services.subtitle': 'Комплексные решения для каждого этапа вашего строительного проекта.',
+                    'services.card1.title': 'Планирование и проектирование', 'services.card1.desc': 'Детальные чертежи, 3D‑моделирование, ТЭО и расчёты конструкций.',
+                    'services.card2.title': 'Гражданское строительство', 'services.card2.desc': 'Земляные работы, дороги, дренаж, мосты и инженерные сети.',
+                    'services.card3.title': 'Инженерия МЭП', 'services.card3.desc': 'Механические, электрические и сантехнические системы для эффективности и безопасности.',
+                    'services.card4.title': 'Управление проектами', 'services.card4.desc': 'Контроль бюджета, сроков, закупок, качества и безопасности на площадке.',
+                    'projects.heading': 'Наши проекты', 'projects.subtitle': 'Примеры наших недавних работ в разных секторах.',
+                    'projects.card1.badge': 'Завершён 2024', 'projects.card1.title': 'Комплекс Al‑Noor Tower', 'projects.card1.location': 'Дубай, ОАЭ', 'projects.card1.area': '48 000 м²', 'projects.card1.desc': '34‑этажная башня смешанного назначения с апартаментами, офисами и садом на крыше.',
+                    'projects.card2.badge': 'Завершён 2023', 'projects.card2.title': 'Инфраструктура Green Valley', 'projects.card2.location': 'Эр-Рияд, КСА', 'projects.card2.area': '22 км шоссе', 'projects.card2.desc': 'Крупный транспортный коридор с тремя развязками и освещением.',
+                    'projects.card3.badge': 'Завершён 2024', 'projects.card3.title': 'Мост Ривьера', 'projects.card3.location': 'Александрия, Египет', 'projects.card3.area': 'Пролёт 680 м', 'projects.card3.desc': 'Вантовый мост для автотранспорта и пешеходов с сейсмическими демпферами.',
+                    'about.heading1': 'Инженерное', 'about.heading2': 'мастерство', 'about.heading3': 'с 2005 года',
+                    'about.para1': 'BuildMaster создана, чтобы строить надёжную инфраструктуру. За почти 20 лет мы выросли в многопрофильную компанию.',
+                    'about.para2': 'Наша команда из более чем 200 специалистов объединяет опыт в проектировании конструкций, МЭП и логистике.',
+                    'about.stat1': 'Завершённых проектов', 'about.stat2': 'Лет опыта', 'about.stat3': 'Страны', 'about.stat4': 'Сотрудников',
+                    'faq.heading': 'Часто задаваемые вопросы', 'faq.subtitle': 'Быстрые ответы на распространённые вопросы.',
+                    'faq.q1': 'Какие услуги предоставляет BuildMaster?', 'faq.a1': 'Полный спектр: планирование, гражданское строительство, МЭП и управление проектами.',
+                    'faq.q2': 'Сколько времени занимает строительство?', 'faq.a2': 'От 8–12 месяцев для небольших объектов до 18–36 месяцев для крупных.',
+                    'faq.q3': 'Гарантируете ли вы безопасность?', 'faq.a3': 'Да, безопасность – главный приоритет. Соблюдаем ISO 45001, на каждом объекте есть инженер по безопасности.',
+                    'faq.q4': 'Можно ли получить бесплатную консультацию?', 'faq.a4': 'Да, мы проведём оценку ваших требований и дадим предварительную смету.',
+                    'faq.q5': 'В каких регионах вы работаете?', 'faq.a5': 'Ближний Восток и Северная Африка: ОАЭ, Саудовская Аравия, Египет, Иордания.',
+                    'testimonials.heading': 'Отзывы клиентов', 'testimonials.subtitle': 'Оставьте свой отзыв или прочитайте, что о нас говорят другие.',
+                    'testimonials.form.title': 'Оставить комментарий', 'testimonials.form.namePlaceholder': 'Ваше имя', 'testimonials.form.msgPlaceholder': 'Напишите ваш комментарий...', 'testimonials.form.submit': 'Отправить комментарий',
+                    'contact.heading': 'Свяжитесь с нами', 'contact.subtitle': 'Готовы начать проект? Заполните форму, ответим в течение 24 часов.',
+                    'contact.form.title': 'Отправить сообщение', 'contact.form.nameLabel': 'Полное имя *', 'contact.form.namePlaceholder': 'например, Ахмед Аль-Рашид', 'contact.form.nameError': 'Введите имя (не менее 3 символов).',
+                    'contact.form.emailLabel': 'Эл. почта *', 'contact.form.emailPlaceholder': 'например, ahmed@example.com', 'contact.form.emailError': 'Введите корректный адрес.',
+                    'contact.form.phoneLabel': 'Телефон', 'contact.form.phonePlaceholder': 'например, +7 900 123-45-67', 'contact.form.phoneError': 'Некорректный номер.',
+                    'contact.form.projectLabel': 'Тип проекта *', 'contact.form.projectDefault': '— Выберите тип —', 'contact.form.projectRes': 'Жилое здание', 'contact.form.projectCom': 'Коммерческий комплекс', 'contact.form.projectInfra': 'Инфраструктура / шоссе', 'contact.form.projectIndus': 'Промышленный объект', 'contact.form.projectReno': 'Реновация', 'contact.form.projectOther': 'Другое', 'contact.form.projectError': 'Выберите тип проекта.',
+                    'contact.form.msgLabel': 'Сообщение *', 'contact.form.msgPlaceholder': 'Опишите ваш проект...', 'contact.form.msgError': 'Сообщение слишком короткое.',
+                    'contact.form.submit': 'Отправить', 'contact.form.success': 'Спасибо! Мы свяжемся с вами в течение 24 часов.',
+                    'contact.info.addressTitle': 'Главный офис', 'contact.info.address': 'King Fahd Road, Al-Olaya District<br>Эр-Рияд 12211, Саудовская Аравия',
+                    'contact.info.phoneTitle': 'Телефон', 'contact.info.phone': '+966 11 234 5678<br>+966 50 987 6543',
+                    'contact.info.emailTitle': 'Email', 'contact.info.email': 'buildmaster2026@gmail.com',
+                    'contact.info.hoursTitle': 'Часы работы', 'contact.info.hours': 'Вс–Чт: 8:00–18:00<br>Сб: 9:00–14:00',
+                    'footer.desc': 'Инженерное мастерство с 2005 года. Строим инфраструктуру для развития.',
+                    'footer.quickLinks': 'Быстрые ссылки', 'footer.servicesTitle': 'Услуги', 'footer.contactTitle': 'Контакты', 'footer.addressShort': 'Эр-Рияд, Саудовская Аравия',
+                    'footer.copyright': '© 2026 BuildMaster Engineering & Construction. Все права защищены.', 'footer.secure': 'Безопасный и надёжный сайт (SSL)',
+                    'chat.header': 'Поддержка | Онлайн', 'chat.initial': '👋 Здравствуйте! Добро пожаловать в BuildMaster. Чем могу помочь?',
+                    'chat.quick1': '💰 Узнать цены', 'chat.quick2': '📋 Запросить смету', 'chat.quick3': '📊 Проверить статус проекта',
+                    'chat.placeholder': 'Введите сообщение…', 'chat.send': 'Отправить',
+                    'chat.canned.pricing': 'Стоимость зависит от объёма. За подробной сметой обратитесь через форму. Ответим в течение 24 часов.',
+                    'chat.canned.quote': 'Пожалуйста, укажите детали проекта (тип, площадь, местоположение), и мы подготовим предложение.',
+                    'chat.canned.status': 'Для проверки статуса укажите номер проекта или позвоните +966 11 234 5678.',
+                    'chat.canned.default': 'Спасибо за обращение! Мы свяжемся с вами в течение 24 часов.',
+                    'chat.canned.hello': 'Здравствуйте! Чем я могу помочь?',
+                    'chat.canned.hi': 'Привет! 👋 Как я могу помочь с вашим строительным проектом?',
+                    'chat.canned.help': 'Я могу ответить на вопросы о ценах, сметах или статусе проектов. Что вас интересует?',
+                    'chat.canned.services': 'Мы предлагаем планирование, гражданское строительство, МЭП и управление проектами.',
+                    'chat.canned.contact': 'Свяжитесь с нами: buildmaster2026@gmail.com или +966 11 234 5678. Офис в Эр-Рияде.',
+                    'chat.canned.thanks': 'Пожалуйста! 😊 Что-нибудь ещё?',
+                },
+                zh: {
+                    'company.name': 'BuildMaster',
+                    'nav.home': '首页', 'nav.services': '服务', 'nav.projects': '项目', 'nav.about': '关于我们', 'nav.faq': '常见问题', 'nav.testimonials': '客户评价', 'nav.contact': '联系我们', 'nav.consultation': '免费咨询',
+                    'hero.badge': '自2005年值得信赖', 'hero.title1': '建设', 'hero.title2': '未来', 'hero.title3': '一步一个脚印',
+                    'hero.desc': 'BuildMaster Engineering 为住宅、商业和工业领域提供世界级的建筑、基础设施和项目管理解决方案。',
+                    'hero.cta1': '申请免费咨询', 'hero.cta2': '查看项目',
+                    'services.heading': '我们的工程服务', 'services.subtitle': '为您的项目各个阶段量身定制的全面解决方案。',
+                    'services.card1.title': '项目规划与设计', 'services.card1.desc': '详细的建筑蓝图、3D建模、可行性研究和结构分析，确保坚实基础。',
+                    'services.card2.title': '土木工程与基础设施', 'services.card2.desc': '土方工程、道路建设、排水系统、桥梁和公用事业网络。',
+                    'services.card3.title': '机电工程 (MEP)', 'services.card3.desc': '设计高效、安全且可持续的机械、电气和管道系统。',
+                    'services.card4.title': '项目管理', 'services.card4.desc': '全程监督预算、时间表、采购、质量保证和现场安全。',
+                    'projects.heading': '精选项目', 'projects.subtitle': '我们近期在不同领域的作品展示。',
+                    'projects.card1.badge': '2024年竣工', 'projects.card1.title': '阿尔努尔大厦综合体', 'projects.card1.location': '阿联酋迪拜', 'projects.card1.area': '48,000平方米', 'projects.card1.desc': '34层多功能大厦，设有豪华公寓、办公空间和屋顶空中花园。',
+                    'projects.card2.badge': '2023年竣工', 'projects.card2.title': '绿谷基础设施', 'projects.card2.location': '沙特阿拉伯利雅得', 'projects.card2.area': '22公里高速公路', 'projects.card2.desc': '主干道走廊，设有三座立交桥、雨水排放和街道照明。',
+                    'projects.card3.badge': '2024年竣工', 'projects.card3.title': '里维埃拉大桥', 'projects.card3.location': '埃及亚历山大', 'projects.card3.area': '跨度680米', 'projects.card3.desc': '斜拉桥，兼具车行与人行通道，配备地震阻尼器，设计寿命120年。',
+                    'about.heading1': '工程', 'about.heading2': '卓越', 'about.heading3': '始于2005',
+                    'about.para1': 'BuildMaster 成立之初的使命是交付经得起时间考验的基础设施。近二十年来，我们从一家小型土木工程承包商发展为在四个国家设有办事处的多学科公司。',
+                    'about.para2': '我们200多人的工程师、建筑师和项目经理团队汇集了结构设计、MEP系统和大型项目物流方面的专业知识。',
+                    'about.stat1': '已交付项目', 'about.stat2': '年经验', 'about.stat3': '国家', 'about.stat4': '团队成员',
+                    'faq.heading': '常见问题', 'faq.subtitle': '关于我们服务和流程的常见问题快速解答。',
+                    'faq.q1': 'BuildMaster提供哪些服务？', 'faq.a1': '我们提供全方位的工程和施工服务，包括项目规划与设计、土木工程与基础设施、MEP机电工程以及全程项目管理。',
+                    'faq.q2': '一个典型的施工项目需要多长时间？', 'faq.a2': '小型住宅约8-12个月，大型商业或基础设施项目可能需要18-36个月。我们会在首次咨询时提供详细时间表。',
+                    'faq.q3': '你们提供现场安全保障吗？', 'faq.a3': '绝对。安全是我们的首要任务。我们遵守ISO 45001标准，每个现场配备专职安全员。',
+                    'faq.q4': '在承诺之前可以获得免费咨询吗？', 'faq.a4': '是的！我们提供无义务的免费咨询，工程师会评估您的需求并提供初步预算估算。',
+                    'faq.q5': '你们服务哪些地区？', 'faq.a5': '我们活跃于中东和北非，项目遍及阿联酋、沙特、埃及和约旦，也可承接特定国际项目。',
+                    'testimonials.heading': '客户评价', 'testimonials.subtitle': '留下您的反馈或阅读其他人对我们的评价。',
+                    'testimonials.form.title': '发表评论', 'testimonials.form.namePlaceholder': '您的名字', 'testimonials.form.msgPlaceholder': '写下您的评论...', 'testimonials.form.submit': '提交评论',
+                    'contact.heading': '联系我们', 'contact.subtitle': '准备开始您的项目？填写表单，团队24小时内回复。',
+                    'contact.form.title': '发送消息', 'contact.form.nameLabel': '全名 *', 'contact.form.namePlaceholder': '例如：Ahmed Al-Rashid', 'contact.form.nameError': '请输入您的全名（至少3个字符）。',
+                    'contact.form.emailLabel': '电子邮箱 *', 'contact.form.emailPlaceholder': '例如：ahmed@example.com', 'contact.form.emailError': '请输入有效的邮箱地址。',
+                    'contact.form.phoneLabel': '电话号码', 'contact.form.phonePlaceholder': '例如：+86 138 0013 8000', 'contact.form.phoneError': '请输入有效的电话号码（8-15位数字）。',
+                    'contact.form.projectLabel': '项目类型 *', 'contact.form.projectDefault': '— 请选择项目类型 —', 'contact.form.projectRes': '住宅建筑', 'contact.form.projectCom': '商业综合体', 'contact.form.projectInfra': '基础设施/公路', 'contact.form.projectIndus': '工业设施', 'contact.form.projectReno': '翻新/改造', 'contact.form.projectOther': '其他', 'contact.form.projectError': '请选择项目类型。',
+                    'contact.form.msgLabel': '留言 *', 'contact.form.msgPlaceholder': '请描述您的项目需求...', 'contact.form.msgError': '请输入留言（至少10个字符）。',
+                    'contact.form.submit': '发送消息', 'contact.form.success': '感谢您！我们已收到您的消息，团队将在24小时内与您联系。',
+                    'contact.info.addressTitle': '总部', 'contact.info.address': '沙特阿拉伯利雅得Al-Olaya区King Fahd路12211',
+                    'contact.info.phoneTitle': '电话', 'contact.info.phone': '+966 11 234 5678<br>+966 50 987 6543',
+                    'contact.info.emailTitle': '邮箱', 'contact.info.email': 'buildmaster2026@gmail.com',
+                    'contact.info.hoursTitle': '工作时间', 'contact.info.hours': '周日至周四：8:00 - 18:00<br>周六：9:00 - 14:00',
+                    'footer.desc': '自2005年以来的工程卓越。建设塑造社区、推动区域进步的基础设施。',
+                    'footer.quickLinks': '快速链接', 'footer.servicesTitle': '服务', 'footer.contactTitle': '联系信息', 'footer.addressShort': '沙特阿拉伯利雅得',
+                    'footer.copyright': '© 2026 BuildMaster Engineering & Construction。保留所有权利。', 'footer.secure': '安全可信网站 (SSL)',
+                    'chat.header': '客户支持 | 在线', 'chat.initial': '👋 您好！欢迎来到BuildMaster，请问有什么可以帮您？',
+                    'chat.quick1': '💰 询问价格', 'chat.quick2': '📋 请求报价', 'chat.quick3': '📊 查看项目状态',
+                    'chat.placeholder': '输入您的消息…', 'chat.send': '发送',
+                    'chat.canned.pricing': '我们的价格取决于项目范围和要求。如需详细估算，请填写联系表格，工程师将在24小时内提供初步报价。',
+                    'chat.canned.quote': '当然！请分享项目的详细信息（类型、面积、地点），我们将为您定制报价。',
+                    'chat.canned.status': '要查询项目进度，请提供项目编号，或致电 +966 11 234 5678。',
+                    'chat.canned.default': '感谢您的留言！我们会在24小时内与您联系。紧急咨询请致电 +966 11 234 5678。',
+                    'chat.canned.hello': '您好！请问我能为您做什么？',
+                    'chat.canned.hi': '嗨！👋 有什么可以帮您解决施工方面的需求吗？',
+                    'chat.canned.help': '我可以帮您解答价格、报价或项目状态问题。您想了解什么？',
+                    'chat.canned.services': '我们提供项目规划、土木工程、MEP和项目管理服务。您对哪一项感兴趣？',
+                    'chat.canned.contact': '可通过 buildmaster2026@gmail.com 或电话 +966 11 234 5678 联系我们，办公室在利雅得。',
+                    'chat.canned.thanks': '不客气！😊 还有其他需要吗？',
+                }
+            };
+
+            let currentLang = 'en';
+            function applyLanguage(lang) {
+                if (!translations[lang]) lang = 'en';
+                currentLang = lang;
+                document.documentElement.lang = lang;
+                document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (!key) return;
+                    const translation = translations[lang][key] || translations['en'][key] || key;
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+                    el.innerHTML = translation;
+                });
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    const translation = translations[lang][key] || translations['en'][key] || '';
+                    el.placeholder = translation;
+                });
+                localStorage.setItem('buildmaster-lang', lang);
+            }
+            const langSwitcher = document.getElementById('langSwitcher');
+            function initLanguage() {
+                const savedLang = localStorage.getItem('buildmaster-lang');
+                const browserLang = navigator.language?.split('-')[0];
+                const defaultLang = savedLang || (translations[browserLang] ? browserLang : 'en');
+                langSwitcher.value = defaultLang;
+                applyLanguage(defaultLang);
+            }
+            langSwitcher.addEventListener('change', function() { applyLanguage(this.value); });
+
+            // AOS
+            AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 80 });
+
+            // DOM refs
+            const header = document.getElementById('header');
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const headerNav = document.getElementById('headerNav');
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const chatWidget = document.getElementById('chatWidget');
+            const chatToggleBtn = document.getElementById('chatToggleBtn');
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const chatSendBtn = document.getElementById('chatSendBtn');
+            const chatQuickReplies = document.getElementById('chatQuickReplies');
+            const contactForm = document.getElementById('contactForm');
+            const formSuccessMsg = document.getElementById('formSuccessMsg');
+            const faqItems = document.querySelectorAll('.faq__item');
+            const allNavLinks = document.querySelectorAll('.header__nav a');
+            const sections = document.querySelectorAll('section[id]');
+            const visitorCountEl = document.getElementById('visitorCount');
+            const customerCountEl = document.getElementById('customerCount');
+            const commentList = document.getElementById('commentList');
+            const commentName = document.getElementById('commentName');
+            const commentText = document.getElementById('commentText');
+            const submitCommentBtn = document.getElementById('submitCommentBtn');
+
+            // Header scroll
+            function updateHeaderState() {
+                header.classList.toggle('scrolled', window.scrollY > 40);
+                backToTopBtn.classList.toggle('visible', window.scrollY > 600);
+            }
+            window.addEventListener('scroll', updateHeaderState, { passive: true });
+            hamburgerBtn.addEventListener('click', () => { hamburgerBtn.classList.toggle('active'); headerNav.classList.toggle('open'); });
+            allNavLinks.forEach(link => link.addEventListener('click', () => { hamburgerBtn.classList.remove('active'); headerNav.classList.remove('open'); }));
+            allNavLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = link.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // Scroll spy
+            function setActiveNavLink() {
+                const scrollPos = window.scrollY + 120;
+                let currentSection = 'hero';
+                sections.forEach(section => {
+                    const top = section.offsetTop - 100;
+                    const height = section.offsetHeight;
+                    if (scrollPos >= top && scrollPos < top + height) currentSection = section.getAttribute('id');
+                });
+                allNavLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href && href.substring(1) === currentSection) link.classList.add('active');
+                    else link.classList.remove('active');
+                });
+            }
+            window.addEventListener('scroll', setActiveNavLink, { passive: true });
+
+            // Counters
+            async function updateCounters() {
+                try {
+                    const resp = await fetch('https://api.countapi.xyz/hit/buildmaster2026/visitors');
+                    const data = await resp.json();
+                    visitorCountEl.textContent = data.value.toLocaleString();
+                } catch(e) { visitorCountEl.textContent = '1'; }
+                try {
+                    const resp = await fetch('https://api.countapi.xyz/get/buildmaster2026/customers');
+                    const data = await resp.json();
+                    customerCountEl.textContent = (data.value || 0).toLocaleString();
+                } catch(e) { customerCountEl.textContent = '0'; }
+            }
+            async function incrementCustomerCounter() {
+                try {
+                    await fetch('https://api.countapi.xyz/hit/buildmaster2026/customers');
+                    const resp = await fetch('https://api.countapi.xyz/get/buildmaster2026/customers');
+                    const data = await resp.json();
+                    customerCountEl.textContent = data.value.toLocaleString();
+                } catch(e) {}
+            }
+
+            // Chat
+            function t(key) { return translations[currentLang]?.[key] || translations['en'][key] || key; }
+            function addChatMessage(text, type) {
+                const msgDiv = document.createElement('div');
+                msgDiv.classList.add('chat-msg', 'chat-msg--' + type);
+                msgDiv.textContent = text;
+                chatMessages.appendChild(msgDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            function getBotResponse(message) {
+                const msg = message.toLowerCase().trim();
+                if (msg.includes('pric') || msg.includes('cost') || msg.includes('budget') || msg.includes('rate')) return t('chat.canned.pricing');
+                if (msg.includes('quote') || msg.includes('estimate') || msg.includes('proposal')) return t('chat.canned.quote');
+                if (msg.includes('status') || msg.includes('progress') || msg.includes('update') || msg.includes('reference')) return t('chat.canned.status');
+                if (msg.includes('hello') || msg.includes('hey') || msg.includes('good morning')) return t('chat.canned.hello');
+                if (msg === 'hi' || msg.startsWith('hi ')) return t('chat.canned.hi');
+                if (msg.includes('help') || msg === '?') return t('chat.canned.help');
+                if (msg.includes('service') || msg.includes('offer') || msg.includes('provide')) return t('chat.canned.services');
+                if (msg.includes('contact') || msg.includes('phone') || msg.includes('email') || msg.includes('address')) return t('chat.canned.contact');
+                if (msg.includes('thank')) return t('chat.canned.thanks');
+                return t('chat.canned.default');
+            }
+            function handleChatSend(text) {
+                if (!text || !text.trim()) return;
+                const trimmed = text.trim();
+                addChatMessage(trimmed, 'user');
+                chatInput.value = '';
+                setTimeout(() => addChatMessage(getBotResponse(trimmed), 'bot'), 700 + Math.random() * 500);
+            }
+            chatToggleBtn.addEventListener('click', () => {
+                chatWidget.classList.toggle('open');
+                backToTopBtn.style.bottom = chatWidget.classList.contains('open') ? '420px' : '';
+            });
+            chatQuickReplies.addEventListener('click', (e) => {
+                if (e.target.classList.contains('chat-quick-btn')) {
+                    const replyType = e.target.getAttribute('data-reply');
+                    let replyText = '';
+                    if (replyType === 'ask_pricing') replyText = t('chat.quick1').replace(/[💰📋📊]\s*/, '');
+                    else if (replyType === 'request_quote') replyText = t('chat.quick2').replace(/[💰📋📊]\s*/, '');
+                    else if (replyType === 'check_status') replyText = t('chat.quick3').replace(/[💰📋📊]\s*/, '');
+                    handleChatSend(replyText || t('chat.quick1'));
+                }
+            });
+            chatSendBtn.addEventListener('click', () => handleChatSend(chatInput.value));
+            chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleChatSend(chatInput.value); } });
+
+            // FAQ
+            faqItems.forEach(item => {
+                const questionBtn = item.querySelector('.faq__question');
+                questionBtn.addEventListener('click', () => {
+                    faqItems.forEach(other => {
+                        if (other !== item && other.classList.contains('active')) {
+                            other.classList.remove('active');
+                            other.querySelector('.faq__question').setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    const isActive = item.classList.contains('active');
+                    item.classList.toggle('active', !isActive);
+                    questionBtn.setAttribute('aria-expanded', !isActive);
+                });
+            });
+
+            // Form validation
+            const fullNameInput = document.getElementById('fullName');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const projectTypeSelect = document.getElementById('projectType');
+            const messageTextarea = document.getElementById('message');
+            function showFieldError(input, errorId, show) {
+                const errorEl = document.getElementById(errorId);
+                if (show) { input.classList.add('error'); input.classList.remove('success'); errorEl.classList.add('visible'); }
+                else { input.classList.remove('error'); errorEl.classList.remove('visible'); }
+            }
+            function markSuccess(input) {
+                input.classList.remove('error'); input.classList.add('success');
+                const err = input.parentElement.querySelector('.form-error-msg');
+                if (err) err.classList.remove('visible');
+            }
+            function validateFullName() { const v = fullNameInput.value.trim().length >= 3; showFieldError(fullNameInput, 'fullNameError', !v); if(v) markSuccess(fullNameInput); return v; }
+            function validateEmail() { const v = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()); showFieldError(emailInput, 'emailError', !v); if(v) markSuccess(emailInput); return v; }
+            function validatePhone() { const d = phoneInput.value.replace(/\D/g,''); const v = d.length >= 8 && d.length <= 15; showFieldError(phoneInput, 'phoneError', !v); if(v) markSuccess(phoneInput); return v; }
+            function validateProjectType() { const v = projectTypeSelect.value !== ''; showFieldError(projectTypeSelect, 'projectTypeError', !v); if(v) markSuccess(projectTypeSelect); return v; }
+            function validateMessage() { const v = messageTextarea.value.trim().length >= 10; showFieldError(messageTextarea, 'messageError', !v); if(v) markSuccess(messageTextarea); return v; }
+            fullNameInput.addEventListener('blur', validateFullName);
+            emailInput.addEventListener('blur', validateEmail);
+            phoneInput.addEventListener('blur', validatePhone);
+            projectTypeSelect.addEventListener('change', validateProjectType);
+            messageTextarea.addEventListener('blur', validateMessage);
+            fullNameInput.addEventListener('input', () => { if(fullNameInput.value.trim().length>=3) markSuccess(fullNameInput); else showFieldError(fullNameInput,'fullNameError',false); });
+            emailInput.addEventListener('input', () => { if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) markSuccess(emailInput); else showFieldError(emailInput,'emailError',false); });
+            phoneInput.addEventListener('input', () => { const d = phoneInput.value.replace(/\D/g,''); if(d.length>=8 && d.length<=15) markSuccess(phoneInput); else showFieldError(phoneInput,'phoneError',false); });
+            messageTextarea.addEventListener('input', () => { if(messageTextarea.value.trim().length>=10) markSuccess(messageTextarea); else showFieldError(messageTextarea,'messageError',false); });
+
+            // Submit form via Formspree
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const valid = validateFullName() & validateEmail() & validateProjectType() & validateMessage();
+                if (!valid) {
+                    formSuccessMsg.classList.remove('visible');
+                    const firstErr = contactForm.querySelector('.error');
+                    if (firstErr) { firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' }); firstErr.focus(); }
+                    return;
+                }
+                const formData = new FormData(contactForm);
+                fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.ok) {
+                        formSuccessMsg.classList.add('visible');
+                        contactForm.reset();
+                        [fullNameInput, emailInput, phoneInput, projectTypeSelect, messageTextarea].forEach(el => el.classList.remove('success', 'error'));
+                        setTimeout(() => formSuccessMsg.classList.remove('visible'), 6000);
+                        incrementCustomerCounter();
+                    } else {
+                        alert('Error: ' + (data.error || 'Please try again later.'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Formspree Error:', error);
+                    alert('Could not send message. Please check your internet connection.');
+                });
+            });
+
+            // Comments
+            function loadComments() {
+                const comments = JSON.parse(localStorage.getItem('buildmaster_comments') || '[]');
+                commentList.innerHTML = '';
+                comments.forEach(c => {
+                    const div = document.createElement('div');
+                    div.className = 'comment-item';
+                    div.innerHTML = `<strong>${c.name}</strong> <small>${c.date}</small><p>${c.text}</p>`;
+                    commentList.appendChild(div);
+                });
+            }
+            submitCommentBtn.addEventListener('click', () => {
+                const name = commentName.value.trim();
+                const text = commentText.value.trim();
+                if (!name || !text) { alert('Please fill all fields.'); return; }
+                const comments = JSON.parse(localStorage.getItem('buildmaster_comments') || '[]');
+                comments.push({ name, text, date: new Date().toLocaleString() });
+                localStorage.setItem('buildmaster_comments', JSON.stringify(comments));
+                commentName.value = '';
+                commentText.value = '';
+                loadComments();
+            });
+
+            // Escape / outside close chat
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && chatWidget.classList.contains('open')) {
+                    chatWidget.classList.remove('open');
+                    backToTopBtn.style.bottom = '';
+                }
+            });
+            document.addEventListener('click', e => {
+                if (chatWidget.classList.contains('open') && !chatWidget.contains(e.target) && e.target !== chatToggleBtn && !chatToggleBtn.contains(e.target)) {
+                    if (window.innerWidth < 768) { chatWidget.classList.remove('open'); backToTopBtn.style.bottom = ''; }
+                }
+            });
+
+            // Init
+            initLanguage();
+            loadComments();
+            updateCounters();
+            updateHeaderState();
+            setActiveNavLink();
+        })();
+    </script>
+</body>
+</html>
+
